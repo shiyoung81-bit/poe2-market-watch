@@ -8,7 +8,7 @@ import json
 import sys
 
 BASE = "https://poe.ninja/poe2/api/economy"
-USER_AGENT = "POE2-Market-Watch-KR/3.0 (GitHub Pages static catalogue)"
+USER_AGENT = "POE2-Market-Watch-KR/3.1 (GitHub Pages static catalogue)"
 CATEGORIES = [
     ("UniqueWeapons", "고유 무기"),
     ("UniqueArmours", "고유 방어구"),
@@ -47,6 +47,32 @@ def main():
     if not league_id:
         raise RuntimeError("Active league has no id")
 
+    # PoE2 item primaryValue is quoted in the league's primary reference currency.
+    # Resolve the exact unit from the public Currency exchange overview instead of guessing.
+    currency_query = urlencode({"league": league_id, "type": "Currency"})
+    currency_data = fetch_json(BASE + "/exchange/current/overview?" + currency_query)
+    core = currency_data.get("core") or {}
+    primary_id = str(core.get("primary") or "").strip()
+    if not primary_id:
+        raise RuntimeError("Currency exchange response did not provide core.primary; refusing to publish prices without a unit")
+    core_items = core.get("items") or []
+    if isinstance(core_items, dict):
+        primary_item = core_items.get(primary_id) or {}
+    else:
+        primary_item = next((item for item in core_items if str(item.get("id", "")) == primary_id), {})
+    primary_english = str(primary_item.get("name") or primary_id)
+    currency_names_ko = {
+        "divine": "신성한 오브",
+        "exalted": "엑잘티드 오브",
+        "chaos": "카오스 오브",
+    }
+    primary_korean = currency_names_ko.get(primary_id.lower(), primary_english)
+    currency_unit = {
+        "id": primary_id,
+        "englishName": primary_english,
+        "name": primary_korean,
+    }
+
     all_items = []
     category_results = []
     errors = []
@@ -82,6 +108,7 @@ def main():
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "PoE.Ninja public PoE2 economy API",
         "league": {"id": league_id, "name": league.get("name") or league_id},
+        "currencyUnit": currency_unit,
         "categoryCount": len(CATEGORIES),
         "categories": category_results,
         "errors": errors,
