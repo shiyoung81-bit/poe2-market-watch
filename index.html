@@ -282,7 +282,7 @@ footer a{color:#477c36}
 .build-column{display:grid;gap:13px;min-width:0}
 .build-card{padding:17px}
 .build-label{display:block;margin:11px 0 0;color:#687968;font-size:10px;font-weight:700}
-.build-label input,.build-label textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #d6e0d2;border-radius:8px;background:#f9fbf7;color:#26372a;font:11px/1.55 inherit;outline:none}
+.build-label input,.build-label textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #d6e0d2;border-radius:8px;background:#f9fbf7;color:#26372a;font:inherit;font-size:11px;line-height:1.55;outline:none}
 .build-label input{height:36px}
 .build-label textarea{min-height:74px;resize:vertical}
 .build-fields{display:grid;gap:8px}
@@ -776,12 +776,12 @@ var starter={
  goal:'맵핑 + 보스',
  source:'https://mobalytics.gg/poe-2/builds/resurrect-chayula-ice-shot',
  mechanic:'아이스 샷으로 냉기 피해와 빙결을 쌓고, 적이 얼어붙은 순간 저격을 정확한 타이밍에 발사해 빙결을 소모하며 큰 폭발 피해를 줍니다. 차율라의 꿈(Into the Breach)으로 생성되는 차율라의 불꽃을 회수하고, 꿈결몽환(Lucid Dreaming)의 힘 선택으로 보라색 불꽃을 만들어 추가 카오스 피해 중첩을 얻습니다. 앙심(Embitter) 보조로 추가 피해를 냉기 쪽으로 전환해 빙결 시너지에 연결합니다. 불꽃은 계속 주워야 하므로 이동과 공격을 함께 운영해야 합니다.',
- rotation:'맵핑: ① 이동하면서 아이스 샷으로 몬스터 무리를 정리합니다. ② 빙결된 적이 산산조각 나면 얼음의 전령 효과로 주변 정리를 이어갑니다. ③ 차율라의 불꽃을 무리하지 않는 선에서 회수해 추가 피해 중첩을 유지합니다.\\n보스: ① 보스 등장 전 서리 폭탄과 회오리 사격을 준비합니다. ② 빙결 표식을 적용하고 아이스 샷으로 빙결을 쌓습니다. ③ 보스가 얼어붙으면 연발 사격을 사용한 뒤 저격을 완벽한 타이밍에 발사합니다. ④ 빙결이 풀리면 안전하게 거리를 벌려 다시 빙결을 쌓습니다.',
+ rotation:'맵핑: ① 이동하면서 아이스 샷으로 몬스터 무리를 정리합니다. ② 빙결된 적이 산산조각 나면 얼음의 전령 효과로 주변 정리를 이어갑니다. ③ 차율라의 불꽃을 무리하지 않는 선에서 회수해 추가 피해 중첩을 유지합니다.\n보스: ① 보스 등장 전 서리 폭탄과 회오리 사격을 준비합니다. ② 빙결 표식을 적용하고 아이스 샷으로 빙결을 쌓습니다. ③ 보스가 얼어붙으면 연발 사격을 사용한 뒤 저격을 완벽한 타이밍에 발사합니다. ④ 빙결이 풀리면 안전하게 거리를 벌려 다시 빙결을 쌓습니다.',
  boss:'저격은 빙결된 대상에게 적중하도록 타이밍을 맞추는 것이 핵심입니다. 보스 공격을 피하려고 이동해야 할 때는 불꽃 회수나 차징을 포기하고 생존을 우선하세요. 빙결이 걸리지 않은 상태에서 저격을 낭비하지 마세요.',
- passives:'흐르는 물처럼 (Flow Like Water)\\n흐름의 경지 (Flow State)\\n마음챙김 (Mindful Awareness)\\n안개처럼 걷기 (Step Like Mist)\\n산의 정수 (Essence of the Mountain)\\n관통하는 얼음 (Piercing Ice)\\n깊은 동결 (Deep Freeze)\\n원소 조율 (Harness the Elements)\\n깃털 장식 (Feathered Fletching)\\n빠른 손가락 (Quick Fingers)',
- passiveOrder:'초반: 민첩·지능 요구치를 먼저 맞추고 이동/행동 속도와 기본 생존 노드를 확보합니다.\\n중반: 흐르는 물처럼, 흐름의 경지, 마음챙김, 안개처럼 걷기, 산의 정수 등 수도사 시작 구역의 효율 노드를 연결합니다.\\n후반: 냉기 관통과 빙결 효과(관통하는 얼음, 깊은 동결), 투사체/활 피해(깃털 장식, 빠른 손가락)를 확보합니다.\\n마무리: 장비가 갖춰진 뒤 생존 노드와 에너지 보호막 관련 노드를 보강합니다. 실제 패시브 경로는 현재 레벨과 장비에 맞춰 조정하세요.',
- ascendancyOrder:'1. 깨어나는 꿈: 차율라의 불꽃을 만드는 차원 침범을 활성화합니다.\\n2. 몽환: 힘 선택으로 불꽃을 보라색으로 바꿔 추가 피해 중첩을 노립니다.\\n3. 차율라의 선물: 카오스 저항과 최대 카오스 저항을 보강합니다.\\n4. 마지막 선택: 피해를 더 원하면 꿈꾸는 자의 전령, 생존을 원하면 수호자 계열 선택지를 검토합니다.',
- gear:'무기: 현재 예산에서 가능한 가장 높은 물리 피해의 활을 우선합니다. 이후 추가 냉기 피해, 투사체 스킬 레벨, 공격 속도를 봅니다.\\n화살통: 활 공격 피해, 공격 속도, 투사체 관련 옵션을 우선합니다.\\n방어구: 생명력/에너지 보호막/회피 기반을 맞추고 이동 속도 신발을 우선 확보합니다.\\n장신구: 민첩·지능 요구치, 원소 저항, 공격 시 물리/냉기 추가 피해를 보충합니다.\\n고유 장비는 필수로 고정하지 말고, 저예산 단계에서는 희귀 장비로 저항과 능력치를 먼저 완성합니다.',
+ passives:'흐르는 물처럼 (Flow Like Water)\n흐름의 경지 (Flow State)\n마음챙김 (Mindful Awareness)\n안개처럼 걷기 (Step Like Mist)\n산의 정수 (Essence of the Mountain)\n관통하는 얼음 (Piercing Ice)\n깊은 동결 (Deep Freeze)\n원소 조율 (Harness the Elements)\n깃털 장식 (Feathered Fletching)\n빠른 손가락 (Quick Fingers)',
+ passiveOrder:'초반: 민첩·지능 요구치를 먼저 맞추고 이동/행동 속도와 기본 생존 노드를 확보합니다.\n중반: 흐르는 물처럼, 흐름의 경지, 마음챙김, 안개처럼 걷기, 산의 정수 등 수도사 시작 구역의 효율 노드를 연결합니다.\n후반: 냉기 관통과 빙결 효과(관통하는 얼음, 깊은 동결), 투사체/활 피해(깃털 장식, 빠른 손가락)를 확보합니다.\n마무리: 장비가 갖춰진 뒤 생존 노드와 에너지 보호막 관련 노드를 보강합니다. 실제 패시브 경로는 현재 레벨과 장비에 맞춰 조정하세요.',
+ ascendancyOrder:'1. 깨어나는 꿈: 차율라의 불꽃을 만드는 차원 침범을 활성화합니다.\n2. 몽환: 힘 선택으로 불꽃을 보라색으로 바꿔 추가 피해 중첩을 노립니다.\n3. 차율라의 선물: 카오스 저항과 최대 카오스 저항을 보강합니다.\n4. 마지막 선택: 피해를 더 원하면 꿈꾸는 자의 전령, 생존을 원하면 수호자 계열 선택지를 검토합니다.',
+ gear:'무기: 현재 예산에서 가능한 가장 높은 물리 피해의 활을 우선합니다. 이후 추가 냉기 피해, 투사체 스킬 레벨, 공격 속도를 봅니다.\n화살통: 활 공격 피해, 공격 속도, 투사체 관련 옵션을 우선합니다.\n방어구: 생명력/에너지 보호막/회피 기반을 맞추고 이동 속도 신발을 우선 확보합니다.\n장신구: 민첩·지능 요구치, 원소 저항, 공격 시 물리/냉기 추가 피해를 보충합니다.\n고유 장비는 필수로 고정하지 말고, 저예산 단계에서는 희귀 장비로 저항과 능력치를 먼저 완성합니다.',
  defence:'화염·냉기·번개 저항은 우선 75%를 목표로 확인합니다. 카오스 저항은 장비와 전직 선택에 따라 별도 점검합니다. 활의 민첩 요구치와 보조젬의 능력치 요구치를 장비 교체 후 다시 확인하세요. 정신력 예약량을 계산해 오라/버프를 무리하게 켜지 않습니다.',
  stats:{strength:'',dexterity:'',intelligence:'',spirit:'',fireRes:'',coldRes:'',lightningRes:'',chaosRes:''},
  skills:[
@@ -852,8 +852,8 @@ function applyTemplate(which){
   data.source='https://mobalytics.gg/poe-2/builds/ice-shot-deadeye';
   data.mechanic='아이스 샷으로 냉기 피해를 누적해 적을 빙결시키고, 보스가 얼어붙은 순간 저격으로 큰 피해를 줍니다. 차율라의 불꽃 중첩 대신 투사체 운용과 데드아이의 활/투사체 시너지를 중심으로 구성합니다.';
   data.ascendancyOrder='데드아이 전직 노드는 선택한 최신 빌드 변형에 맞춰 입력하세요. 전직 세부 선택은 원본 빌드 단계와 장비 수준을 확인한 뒤 확정합니다.';
-  data.passives='활 피해와 투사체 노드\\n냉기 피해 및 빙결 노드\\n공격 속도와 명중 관련 노드\\n생명력/회피 등 생존 노드';
-  data.passiveOrder='초반에는 활 피해와 명중/공격 속도, 생존을 우선합니다.\\n중반부터 냉기 피해와 빙결 관련 노드를 확보합니다.\\n후반에는 투사체와 보스 피해를 보강하고 저항/생존 부족분을 메웁니다.';
+  data.passives='활 피해와 투사체 노드\n냉기 피해 및 빙결 노드\n공격 속도와 명중 관련 노드\n생명력/회피 등 생존 노드';
+  data.passiveOrder='초반에는 활 피해와 명중/공격 속도, 생존을 우선합니다.\n중반부터 냉기 피해와 빙결 관련 노드를 확보합니다.\n후반에는 투사체와 보스 피해를 보강하고 저항/생존 부족분을 메웁니다.';
   data.skills=[
    {name:'아이스 샷',role:'주력 맵핑 · 빙결 누적',supports:'원소 무기 보조 II, 신속한 공격 II, 갈래',usage:'일반 몬스터 무리를 빠르게 정리'},
    {name:'저격',role:'보스 핵심 피해',supports:'기회의 창 II, 집중된 범위, 원소 집중',usage:'빙결된 적에게 타이밍을 맞춰 발사'},
