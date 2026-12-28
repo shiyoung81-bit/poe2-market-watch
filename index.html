@@ -155,6 +155,18 @@ var categoryNames={
  UniqueFlasks:'고유 플라스크',UniqueCharms:'고유 부적',UniqueJewels:'고유 주얼',
  UniqueSanctumRelics:'고유 유물',UniqueTablets:'고유 서판',PrecursorTablets:'선구자 서판'
 };
+var koreanAliases={
+ 'Astramentis':['별의 보석'],
+ 'Constricting Command':['목 죄이는 명령'],
+ 'Headhunter':['헤드헌터'],
+ "Ventor's Gamble":['벤토의 도박'],
+ 'Greentusk':['초록엄니'],
+ 'Widowhail':['과부우박'],
+ 'The Sunken Vessel':['가라앉은 함선'],
+ 'Crown of Thorns':['가시 왕관']
+};
+function aliasesFor(item){return koreanAliases[item.name]||[];}
+function searchable(item){return [item.name,item.baseType].concat(aliasesFor(item)).join(' ').toLocaleLowerCase('ko');}
 function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function number(value){var n=Number(value);return Number.isFinite(n)?n:null;}
 function fmt(value){var n=number(value);return n===null?'가격 정보 없음':n.toLocaleString('ko-KR',{maximumFractionDigits:2});}
@@ -168,10 +180,10 @@ function renderSuggestions(query){
  suggestionBox.innerHTML='';
  activeSuggestion=-1;
  if(!q){suggestionBox.classList.remove('open');visibleSuggestions=[];return;}
- visibleSuggestions=uniqueNames(candidates().filter(function(item){return (item.name+' '+(item.baseType||'')).toLocaleLowerCase('ko').includes(q);})).slice(0,9);
+ visibleSuggestions=uniqueNames(candidates().filter(function(item){return searchable(item).includes(q);})).slice(0,9);
  if(!visibleSuggestions.length){suggestionBox.classList.remove('open');return;}
  suggestionBox.innerHTML=visibleSuggestions.map(function(item,index){
-  return '<button type="button" class="suggestion" role="option" aria-selected="false" data-suggestion="'+index+'"><span>'+esc(item.name)+'</span><small>'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
+  return '<button type="button" class="suggestion" role="option" aria-selected="false" data-suggestion="'+index+'"><span>'+esc(item.name)+'</span><small>'+esc(aliasesFor(item)[0]||item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
  }).join('');
  suggestionBox.classList.add('open');
 }
@@ -203,7 +215,7 @@ function renderCard(item,index){
  return '<article class="result">'+
   '<div class="result-top">'+icon+'<div class="item-info">'+
   '<div class="item-name">'+esc(item.name)+'</div>'+
-  '<div class="item-base">'+esc(item.baseType||'')+'</div>'+
+  '<div class="item-base">'+(aliasesFor(item).length?'<span style="color:#b5ef72">'+esc(aliasesFor(item)[0])+'</span> · ':'')+esc(item.baseType||'')+'</div>'+
   '<div class="category-tag">'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+(item.variant?' · '+esc(item.variant):'')+'</div>'+
   '</div></div>'+
   '<div class="price-row"><div class="price">'+esc(priceText)+'</div><div class="price-label">PoE.Ninja 추정가</div></div>'+
@@ -216,7 +228,7 @@ function showResults(query){
  clearMessage();
  var q=(query||'').trim().toLocaleLowerCase('ko');
  var found=candidates();
- if(q)found=found.filter(function(item){return (item.name+' '+(item.baseType||'')).toLocaleLowerCase('ko').includes(q);});
+ if(q)found=found.filter(function(item){return searchable(item).includes(q);});
  found.sort(function(a,b){
   var aPrice=number(a.primaryValue),bPrice=number(b.primaryValue);
   if(aPrice===null)return 1;if(bPrice===null)return -1;
