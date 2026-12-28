@@ -321,7 +321,7 @@ function modsHtml(item){
   if(!lines.length)return '';
   return '<div class="mod-group"><div class="mod-title">'+esc(group[0])+'</div>'+lines.map(function(line){var translated=translateModifier(line);return '<div class="mod-line">'+esc(translated.text)+(translated.translated?'':'<small class="untranslated">원문</small>')+'</div>';}).join('')+'</div>';
  }).join('');
- if(item.flavourText)html+='<div class="mod-group"><div class="mod-title">설명</div><div class="mod-line">'+esc(item.flavourText)+'</div></div>';
+ if(item.flavourText)html+='<div class="mod-group"><div class="mod-title">세계관 문구 · 영문 원문</div><div class="mod-line">'+esc(item.flavourText)+'</div></div>';
  return html||'<div class="mod-line">제공된 시세 데이터에 상세 옵션이 포함되어 있지 않습니다.</div>';
 }
 function renderCard(item,index){
@@ -415,7 +415,7 @@ input.addEventListener('keydown',function(event){
 });
 suggestionBox.addEventListener('click',function(event){
  var button=event.target.closest('[data-suggestion]');
- if(button){var picked=visibleSuggestions[Number(button.dataset.suggestion)];if(picked)submitSearch(picked.name);}
+ if(button){var picked=visibleSuggestions[Number(button.dataset.suggestion)];if(picked)submitSearch(localItemName(picked));}
 });
 document.getElementById('search-button').addEventListener('click',function(){submitSearch();});
 category.addEventListener('change',function(){renderSuggestions(input.value);if(input.value.trim())showResults(input.value);});
