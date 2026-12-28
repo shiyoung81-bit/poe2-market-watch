@@ -369,6 +369,15 @@ footer a{color:#477c36}
 .doedre-tree-svg .future-node{fill:#8b78a2;font-size:11px;font-weight:700}
 .tree-disclaimer{font-size:9px}
 
+
+/* Verified Doedre gem art and passive tree references */
+.passive-image-gallery{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px;margin:10px 0 13px}
+.passive-image-gallery figure{min-width:0;margin:0;padding:7px;border:1px solid #dbe5d7;border-radius:9px;background:#fff}
+.passive-image-gallery figure:first-child img{width:100%;height:170px;object-fit:contain;background:#111722;border-radius:6px}
+.passive-image-gallery figure:nth-child(2) img{width:100%;height:170px;object-fit:contain;background:#141019;border-radius:6px}
+.passive-image-gallery figcaption{margin:6px 2px 1px;color:#71816e;font-size:9px;line-height:1.5}
+@media(max-width:520px){.passive-image-gallery{grid-template-columns:1fr}.passive-image-gallery figure:first-child img,.passive-image-gallery figure:nth-child(2) img{height:190px}}
+
 </style>
 </head>
 <body>
@@ -500,6 +509,18 @@ footer a{color:#477c36}
               <div><span class="section-kicker">90 LEVEL PASSIVE TREE</span><strong>차율라 도이드리 · 90레벨 패시브 진행도</strong></div>
               <a class="tree-link-btn" href="https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/?stage=endgame" target="_blank" rel="noopener noreferrer">실제 트리 보기 ↗</a>
             </div>
+            <div class="passive-image-gallery">
+              <figure>
+                <a href="https://poe.ninja/poe2/pob/2f602" target="_blank" rel="noopener noreferrer">
+                  <img src="https://assetsv2.pobarchives.com/images/tree/poe2/1.0/tree-preview.webp?v=my174z4p" alt="Path of Exile 2 전체 패시브 트리" loading="lazy" referrerpolicy="no-referrer">
+                </a>
+                <figcaption>전체 패시브 트리 · 선택 경로는 90레벨 PoB에서 확인</figcaption>
+              </figure>
+              <figure>
+                <img src="https://assetsv2.pobarchives.com/images/tree/poe2/1.0/plate-acolyteofchayula.webp?v=my174z4p" alt="차율라 수도사 전직 패시브 이미지" loading="lazy" referrerpolicy="no-referrer">
+                <figcaption>차율라 전직 이미지 · 원본 패시브 자료</figcaption>
+              </figure>
+            </div>
             <div class="passive-svg-scroll">
               <svg class="passive-tree-svg doedre-tree-svg" viewBox="0 0 960 535" role="img" aria-label="차율라 도이드리 90레벨 패시브 진행 개념도">
   <defs>
@@ -546,10 +567,10 @@ footer a{color:#477c36}
             <div class="tree-legend">
               <span><i class="legend-core"></i>주요 진행</span><span><i class="legend-cold"></i>냉기·활 피해</span><span><i class="legend-def"></i>생존 보강</span>
             </div>
-            <p class="tree-disclaimer">이 이미지는 90레벨 기준 주요 노드 선택 순서를 보여주는 개념도이며 게임 내 실제 노드 좌표와 동일한 배치가 아닙니다. 1.0 공개 트리 기반의 참고 순서입니다. 92레벨 이후 먼 꿈꾸는 자는 아직 포함하지 않았습니다. 정확한 연결 경로는 아래 원본 빌드/Pob 트리에서 확인하세요.</p>
+            <p class="tree-disclaimer">위 전체 트리 이미지는 패시브 위치를 확인하기 위한 배경도이며 선택된 노드가 강조된 그림은 아닙니다. 아래 순서표는 차율라 도이드리 가이드의 공개 트리 순서를 정리한 개념도입니다. 90레벨 실제 선택 경로는 상단의 poe.ninja 90레벨 PoB 링크에서 확인하세요. 92레벨 먼 꿈꾸는 자는 이 90레벨 구성에 포함하지 않았습니다.</p>
             <div class="tree-reference-links">
               <a href="https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/?stage=endgame" target="_blank" rel="noopener noreferrer">원본 도이드리 빌드 가이드 ↗</a>
-              <a href="https://poe.ninja/poe2/pob/2e66b" target="_blank" rel="noopener noreferrer">레벨 90 차율라 패시브 참고 ↗</a>
+              <a href="https://poe.ninja/poe2/pob/2f602" target="_blank" rel="noopener noreferrer">레벨 90 차율라 패시브 참고 ↗</a>
             </div>
           </div>
         </section>
@@ -915,52 +936,42 @@ function populate(){
  renderSkills();refreshReview();persistDraft();
 }
 var SKILL_GEM_IMAGES={
- '원소약화':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemElementalWeakness-64.avif',
- 'elementalweakness':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemElementalWeakness-64.avif',
- '차원침범':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemAscendancyIntoTheBreach-64.avif',
- 'intothebreach':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemAscendancyIntoTheBreach-64.avif',
- '신성모독':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemBlasphemy-64.avif',
- 'blasphemy':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemBlasphemy-64.avif',
- '시간의사슬':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemTemporalChains-64.avif',
- 'temporalchains':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemTemporalChains-64.avif',
- '마나잔재':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemManaRemnants-64.avif',
- 'manaremnants':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemManaRemnants-64.avif',
- '절망':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemDespair-64.avif',
- 'despair':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemDespair-64.avif',
- '정수흡수':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemEssenceDrain-64.avif',
- 'essencedrain':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemEssenceDrain-64.avif',
- '전염':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemContagion-64.avif',
- 'contagion':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemContagion-64.avif',
- '쇠약의기운':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemWitheringPresence-64.avif',
- 'witheringpresence':'https://poexile.com/game-icons/poe2/0.5.5/gems/SkillGemWitheringPresence-64.avif'
+ '원소약화':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/ElementalWeaknessSkillGem.webp?v=my173u1n',
+ 'elementalweakness':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/ElementalWeaknessSkillGem.webp?v=my173u1n',
+ '차원침범':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/IntoTheBreachSkillGem.webp?v=my173u1n',
+ 'intothebreach':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/IntoTheBreachSkillGem.webp?v=my173u1n',
+ '절망':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/WitchDespairSkillGem.webp?v=my173u1n',
+ 'despair':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/WitchDespairSkillGem.webp?v=my173u1n',
+ '마나잔재':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/EnergyRemnantsSkillGem.webp?v=my173u1n',
+ 'manaremnants':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/EnergyRemnantsSkillGem.webp?v=my173u1n'
 };
 var SUPPORT_GEM_IMAGES={
- '도이드리의파멸':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemDoedresUndoing-64.avif',
- 'doedresundoing':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemDoedresUndoing-64.avif',
- '임박한파멸':'https://poexile.com/game-icons/poe2/1.0.0/gems/SupportGemImpendingDoomTwo-64.avif',
- 'imminentdoom':'https://poexile.com/game-icons/poe2/1.0.0/gems/SupportGemImpendingDoomTwo-64.avif',
- '주문연쇄':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemSpellCascade-64.avif',
- 'spellcascade':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemSpellCascade-64.avif',
- '쇠약의손길':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemWitheringTouch-64.avif',
- 'witheringtouch':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemWitheringTouch-64.avif',
- '효율ii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInspirationTwo-64.avif',
- 'efficiencyii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInspirationTwo-64.avif',
- '강화된저주':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemHeightenedCurse-64.avif',
- 'heightenedcurse':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemHeightenedCurse-64.avif',
- '지속시간증가ii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemPersistenceTwo-64.avif',
- 'prolongeddurationii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemPersistenceTwo-64.avif',
- '혼돈숙련':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemChaosMastery-64.avif',
- 'chaosmastery':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemChaosMastery-64.avif',
- '확대된범위ii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInterludeTwo-64.avif',
- 'magnifiedareaii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInterludeTwo-64.avif',
- '의식의저주':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemRitualisticCurse-64.avif',
- 'ritualisticcurse':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemRitualisticCurse-64.avif',
- '조화로운잔재ii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemDissipateTwo-64.avif',
- 'harmonicremnantsii':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemDissipateTwo-64.avif',
- '풍부한잔재ii':'https://poexile.com/game-icons/poe2/1.0.0/gems/SupportGemAdditionalRemnantTwo-64.avif',
- 'abundantremnantsii':'https://poexile.com/game-icons/poe2/1.0.0/gems/SupportGemAdditionalRemnantTwo-64.avif',
- '잔재공명':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInterludeTwo-64.avif',
- 'remnantresonance':'https://poexile.com/game-icons/poe2/0.5.5/gems/SupportGemInterludeTwo-64.avif'
+ '도이드리의파멸':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/Lineage/LineageDoedre.webp?v=my173u1n',
+ 'doedresundoing':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/Lineage/LineageDoedre.webp?v=my173u1n',
+ '임박한파멸':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/ImminentDoomSupportGem.webp?v=my173u1n',
+ 'imminentdoom':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/ImminentDoomSupportGem.webp?v=my173u1n',
+ '쇠약의손길':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/WitheringTouchSupportGem.webp?v=my173u1n',
+ 'witheringtouch':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/WitheringTouchSupportGem.webp?v=my173u1n',
+ '주문연쇄':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/SpellCascadeSupportGem.webp?v=my173u1n',
+ 'spellcascade':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/SpellCascadeSupportGem.webp?v=my173u1n',
+ '과잉ii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/IncreaseLimitSupportGem.webp?v=my173u1n',
+ 'overabundanceii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/IncreaseLimitSupportGem.webp?v=my173u1n',
+ '강화된저주':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/HeightenedCurseSupportGem.webp?v=my173u1n',
+ 'heightenedcurse':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/HeightenedCurseSupportGem.webp?v=my173u1n',
+ '의식의저주':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/RitualisticCurseSupportGem.webp?v=my173u1n',
+ 'ritualisticcurse':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/RitualisticCurseSupportGem.webp?v=my173u1n',
+ '혼돈숙련':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/ChaosMasterySupportGem.webp?v=my173u1n',
+ 'chaosmastery':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/ChaosMasterySupportGem.webp?v=my173u1n',
+ '지속시간증가ii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/MoreDurationSupportGem.webp?v=my173u1n',
+ 'prolongeddurationii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/MoreDurationSupportGem.webp?v=my173u1n',
+ '확대된범위ii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/IncreasedAreaOfEffectSupportGem.webp?v=my173u1n',
+ 'magnifiedareaii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/IncreasedAreaOfEffectSupportGem.webp?v=my173u1n',
+ '조화로운잔재ii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/RushedRemnantsSupportGem.webp?v=my173u1n',
+ 'harmonicremnantsii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/RushedRemnantsSupportGem.webp?v=my173u1n',
+ '풍부한잔재ii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/AdditionalRemnantSupportGem.webp?v=my173u1n',
+ 'abundantremnantsii':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/AdditionalRemnantSupportGem.webp?v=my173u1n',
+ '잔재공명':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/InterludeSupportGem.webp?v=my173u1n',
+ 'remnantresonance':'https://assetsv2.pobarchives.com/images/poe2/Art/2DItems/Gems/New/NewSupport/InterludeSupportGem.webp?v=my173u1n'
 };
 function normalizeGemName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');}
 function gemIconUrl(name,isSupport){
