@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf4e8">
+<title>차율라 91레벨 원소 약화 · 에너지 보호막 중심</title>
+<style>
+:root{color-scheme:dark;--bg:#101811;--panel:#19251c;--panel2:#202f23;--line:#3a503d;--text:#f2f5ed;--muted:#a5b2a2;--accent:#b5ef72;--gold:#d9bd7b;--red:#f19a8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#263d28 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.62 "Noto Sans KR",system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1060px,100%);margin:auto;padding:18px 18px 55px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 2px 17px;border-bottom:1px solid #b5ef7220}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:#233b27;border:1px solid #54724d;display:grid;place-items:center;color:var(--accent);font-weight:900}.brand small{display:block;color:#d8e4d4;font:10px ui-monospace,monospace;letter-spacing:1.7px}.brand b{display:block;margin-top:3px;font-size:16px}
+.back{font-size:11px;border:1px solid #50684b;background:#1a2a1c;padding:8px 11px;border-radius:10px;white-space:nowrap}
+.hero{margin-top:20px;padding:26px;border:1px solid #455d46;border-radius:20px;background:linear-gradient(145deg,#1b2c1e,#17231a);box-shadow:0 22px 70px #0004}
+.eyebrow{font:10px ui-monospace,monospace;letter-spacing:2px;color:var(--accent);font-weight:900}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.2;letter-spacing:-1.4px;margin:10px 0}
+.hero p{color:#bdcbb9;max-width:820px;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.tag{border:1px solid #50664c;border-radius:100px;padding:5px 10px;background:#122015;color:#e5eedf;font-size:10px}
+.notice{margin-top:15px;padding:12px 14px;border:1px solid #6b6242;border-radius:11px;background:#292719;color:#f3e4b5;font-size:11px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:16px 0 12px;position:sticky;top:0;z-index:4;background:#101811ed;backdrop-filter:blur(10px)}
+.tab{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#1a261b;color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#172313}
+.panel{display:none;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:0 0 13px}.panel.active{display:block}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:14px;margin:19px 0 9px;color:#d6e8cf}
+.sub{font-size:11px;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{min-width:0;border:1px solid #3a503d;border-radius:12px;background:#121e14;padding:13px}
+.card b{display:block;font-size:12px;color:#dbead5}.card p{font-size:11px;color:#aebba9;margin:6px 0 0}
+.metric{font-size:22px;color:var(--accent);font-weight:900;line-height:1.2}
+.callout{padding:12px 14px;border-left:3px solid var(--accent);background:#1d2b1e;border-radius:0 9px 9px 0;font-size:11px;color:#c4d1bf;margin:12px 0}
+.row{display:grid;grid-template-columns:155px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #344835}
+.row:last-child{border-bottom:0}.row strong{font-size:11px;color:#d4e8cc}.row p{font-size:11px;color:#adbba8;margin:0}
+.gemline{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.gem{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #4c6846;border-radius:9px;background:#101b12;color:#e8f2e3;font-size:10px;font-weight:800}
+.gem i{width:19px;height:19px;border-radius:5px;background:#6b884e;display:grid;place-items:center;font-style:normal;color:#101810;font-size:10px}
+.gem.alt{border-color:#786b46;background:#252317}.gem.alt i{background:#c9a95d}
+table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 3px}th,td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #344835}th{color:var(--accent);font-weight:900}td{color:#c1cdbb}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.link{display:inline-block;border:1px solid #57704e;background:#1b2b1c;padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800}
+.source-note{font-size:10px;color:#8f9d89;line-height:1.6;margin-top:10px}
+.status{display:inline-block;font-size:9px;padding:3px 7px;border-radius:99px;background:#29371f;color:#c6e6a8;border:1px solid #526c3c;margin-left:5px}
+.warn{background:#2c211c;border-color:#765045;color:#f0c1ad}
+.foot{color:#899786;font-size:10px;text-align:center;margin:20px 0 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}.row{grid-template-columns:1fr;gap:4px}}
+@media(max-width:470px){.grid{grid-template-columns:1fr}.back{font-size:9px;padding:7px}.hero{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">P2</div><div><small>PATH OF EXILE 2 · BUILD SHEET</small><b>91레벨 원소 약화 · 에너지 보호막 중심</b></div></div>
+  <a class="back" href="../?v=doedre-high-ceiling-91-v21">기존 시세·빌드 작업실로 돌아가기 ↗</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">CHAYULA · LEVEL 91 · ELEMENTAL WEAKNESS</div>
+  <h1>차율라 원소 약화<br><span style="color:var(--accent)">에너지 보호막 중심 메인 시트</span></h1>
+  <p>기존 사이트의 빌드 작업실은 그대로 두고 추가한 별도 페이지입니다. 이 페이지는 원소 약화·도이드리 폭발을 주력으로 쓰고, 생존은 에너지 보호막을 우선하는 91레벨 작업용 구성입니다. 회피·생명력·ES를 동시에 방어축으로 쓰는 하이브리드 트리는 메인에 넣지 않았습니다.</p>
+  <div class="tags"><span class="tag">91레벨 적용 목표</span><span class="tag">주력 원소 약화</span><span class="tag">ES 우선 생존</span><span class="tag">보스 절망 보조</span><span class="tag">하이브리드 별도</span></div>
+  <div class="notice"><b>중요한 자료 구분:</b> 참고한 PoExile의 원작 최종 PoB는 96레벨 하이브리드입니다. 그 빌드의 패시브·장비 전체를 이 시트에 복사하지 않았습니다. 여기서는 원소 약화의 작동 원리와 확인된 젬 링크만 참고하고, ES 몸통·저항·마나 유지 우선순위를 별도로 정리했습니다. 순수 ES 전용 91레벨 PoB가 검증되지 않은 부분은 추측으로 채우지 않았습니다.</div>
+</section>
+
+<nav class="tabs" aria-label="빌드 메뉴">
+<button class="tab active" data-tab="summary">① 요약</button>
+<button class="tab" data-tab="gems">② 스킬·보조젬</button>
+<button class="tab" data-tab="gear">③ 장비·룬·우상</button>
+<button class="tab" data-tab="tree">④ 패시브·전직</button>
+<button class="tab" data-tab="play">⑤ 운용·생존</button>
+<button class="tab" data-tab="sources">⑥ 출처 비교</button>
+</nav>
+
+<section class="panel active" id="summary">
+<h2>91레벨 메인 방향</h2>
+<p class="sub">지금 캐릭터에 바로 적용할 것과 종결 단계에서 추가할 것을 분리했습니다.</p>
+<div class="grid">
+ <div class="card"><div class="metric">1버튼</div><b>일반 맵핑</b><p>원소 약화 한 번으로 저주 지대·임박한 파멸 폭발·두꺼비를 연계합니다.</p></div>
+ <div class="card"><div class="metric">2버튼</div><b>보스 운용</b><p>원소 약화는 유지하고, 보스의 카오스 저항을 낮추는 절망을 추가합니다.</p></div>
+ <div class="card"><div class="metric">ES 우선</div><b>방어 방향</b><p>갑옷 ES·저항·마나 유지부터 확보합니다. 회피 회복이나 생명력/회피 분산 투자는 이 메인안에 넣지 않습니다.</p></div>
+</div>
+<h3>현재 91레벨 목표 순서</h3>
+<div class="row"><strong>1. 주력 젬 레벨</strong><p>원소 약화의 레벨이 닥쳐오는 멸망 폭발과 두꺼비의 피해를 함께 올리는 핵심입니다. 스킬 레벨 옵션을 먼저 강화합니다.</p></div>
+<div class="row"><strong>2. 에너지 보호막 몸통</strong><p>희귀 Vile Robe에서 높은 ES와 번개·냉기 저항을 우선합니다. 안내된 제작자 예시는 ES 936과 상급 철 룬 2개입니다.</p></div>
+<div class="row"><strong>3. 마나 지속력</strong><p>효율 II, 반지의 처치 시 마나 회복, 마나 잔재 단계의 선택을 통해 맵과 보스에서 시전이 끊기지 않게 합니다.</p></div>
+<div class="row"><strong>4. 저주 두 개</strong><p>Windscream/멸망의 속삭임으로 추가 저주를 확보하고, 맵핑은 원소 약화, 보스는 절망을 추가합니다.</p></div>
+<div class="callout">이 메인 시트는 카오스 면역(CI)을 임의로 켰다고 가정하지 않습니다. 캐릭터가 실제로 CI 핵심 노드를 찍고 있는지 확인하지 않은 상태에서 생명력 1 세팅으로 바꾸면 안 됩니다.</div>
+<div class="links">
+<a class="link" href="https://poe.ninja/poe2/pob/32d33" target="_blank" rel="noopener noreferrer">91레벨 PoE Ninja 비교 프로필 ↗</a>
+<a class="link" href="https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/?stage=endgame" target="_blank" rel="noopener noreferrer">PoExile 단계별 원본 가이드 ↗</a>
+<a class="link" href="./chayula-hybrid-reference.html">하이브리드 별도 시트 ↗</a>
+</div>
+</section>
+
+<section class="panel" id="gems">
+<h2>스킬젬 · 보조젬 연결</h2>
+<p class="sub">PoExile의 레벨 88 이후 링크를 기준으로 정리했습니다. 91레벨에서는 실제 소켓 수·요구 능력치·정신력 예약에 맞춰 장착하세요.</p>
+<div class="card">
+<b>① 원소 약화 — 맵핑·주력 피해</b>
+<div class="gemline">
+<span class="gem"><i>1</i>도이드리의 파멸</span>
+<span class="gem"><i>2</i>닥쳐오는 멸망</span>
+<span class="gem"><i>3</i>주문 연쇄</span>
+<span class="gem"><i>4</i>위축의 손길</span>
+<span class="gem"><i>5</i>효율 II</span>
+</div>
+<p>저주 지대가 만들어지고 지대가 제거될 때 닥쳐오는 멸망이 카오스 폭발을 일으킵니다. 도이드리의 파멸은 지대마다 마녀 두꺼비를 소환합니다. 주력 젬 레벨이 폭발·두꺼비 모두에 반영됩니다.</p>
+</div>
+<div class="card" style="margin-top:10px">
+<b>② 절망 — 보스용 추가 저주</b>
+<div class="gemline">
+<span class="gem alt"><i>1</i>강화된 저주</span>
+<span class="gem alt"><i>2</i>지속 시간 연장 II</span>
+<span class="gem alt"><i>3</i>혼돈 숙련</span>
+<span class="gem alt"><i>4</i>범위 확대 II</span>
+<span class="gem alt"><i>5</i>의식의 저주</span>
+</div>
+<p>PoExile의 88레벨 전환 세팅에서 보스에 절망을 추가하는 연결입니다. 맵핑에 매번 절망을 누르기보다는 원소 약화 한 번으로 처리하는 것이 기본입니다.</p>
+</div>
+<div class="card" style="margin-top:10px">
+<b>③ 차원 침범 — 차율라 전직 상시 효과</b>
+<div class="gemline">
+<span class="gem"><i>1</i>조화로운 잔재 II</span>
+<span class="gem"><i>2</i>풍부한 잔재 II</span>
+<span class="gem"><i>3</i>잔재 공명</span>
+</div>
+<p>차원 침범은 정신력을 예약하지 않는 상시 전직 스킬로 안내됩니다. 보라색 불꽃을 회수해 카오스 피해를 보강합니다.</p>
+</div>
+<div class="callout warn"><b>세팅 전환 주의:</b> 88레벨 Embrace the Night 변형은 신성모독, 시간의 사슬, 마나 잔재를 내리고 절망을 쓰는 구조입니다. 기존 65레벨 마나 잔재/신성모독 세팅을 유지하면서 이 링크를 전부 추가하면 정신력 예약과 기능이 충돌할 수 있습니다.</div>
+<p class="source-note">참고: PoExile 레벨 88 링크는 원소 약화에 Doedre's Undoing / Imminent Doom / Spell Cascade / Withering Touch / Efficiency II, 절망에 Heightened Curse / Prolonged Duration II / Chaos Mastery / Magnified Area II / Ritualistic Curse를 표시합니다.</p>
+</section>
+
+<section class="panel" id="gear">
+<h2>장비 · 룬 · 우상</h2>
+<p class="sub">ES 메인에 맞춰 방어 부위부터 우선합니다. 일부 고점 아이템은 회피+ES 베이스이므로 회피 방어 투자와는 구분해서 봅니다.</p>
+<table>
+<thead><tr><th>부위</th><th>91레벨 추천 / 핵심 옵션</th><th>우선순위</th></tr></thead>
+<tbody>
+<tr><td>갑옷</td><td><b>희귀 Vile Robe</b><br>에너지 보호막 → 번개 저항 → 냉기 저항. 제작자 사례 ES 936, 상급 철 룬 2개.</td><td>최우선</td></tr>
+<tr><td>주무기</td><td><b>희귀 Galvanic Wand</b><br>번개 주문 레벨 → 모든 주문 레벨 → 주문 피해 → 시전 속도 → 처치 시 마나 회복.</td><td>2순위</td></tr>
+<tr><td>투구</td><td><b>The Vertex 또는 희귀 ES 투구</b><br>Vertex는 저주 스킬 레벨 +3~5 타락 옵션이 고점. 베이스가 회피+ES인 점은 회피 방어를 채택했다는 뜻이 아님.</td><td>저주 레벨</td></tr>
+<tr><td>보조무기</td><td><b>Sunsplinter</b>는 원소 스킬 레벨 +4 공격 옵션. 방어를 회피에 맡기지 않으며, 순수 ES 집중구는 ES·주문 피해·마나의 방어 대안(피해 손실 비교 필요).</td><td>선택 비교</td></tr>
+<tr><td>장갑</td><td><b>Doedre's Tenure</b><br>주문 피해 100%, 최대 ES, 지능. 시전 시간 페널티 확인.</td><td>핵심</td></tr>
+<tr><td>장화</td><td><b>Windscream</b><br>추가 저주, ES, 이동 속도, 저주 시전 속도. Farrul 룬으로 이동 속도 보완.</td><td>핵심</td></tr>
+<tr><td>목걸이</td><td><b>Fireflower</b><br>화염 스킬 레벨 +1~4. 원소 약화는 화염·냉기·번개 스킬 레벨을 모두 받는다는 안내가 있습니다.</td><td>중요</td></tr>
+<tr><td>반지</td><td><b>희귀 Prismatic Ring 2개</b><br>카오스 피해, 원소 저항, 처치 시 마나 회복, 지능.</td><td>보완</td></tr>
+<tr><td>허리띠</td><td><b>희귀 Utility Belt</b>로 저항·마나 보완. Mageblood는 마지막 고가 업그레이드이며 필수 피해 장비는 아닙니다.</td><td>후순위</td></tr>
+</tbody>
+</table>
+<h3>룬 · 우상 배치</h3>
+<div class="row"><strong>갑옷</strong><p>상급 철 룬 ×2 — ES 최대치를 올리는 제작자 예시.</p></div>
+<div class="row"><strong>완드</strong><p>Hedgewitch Assandra's Rune of Wisdom — 원소 약화 스킬 레벨 +1. 처치 시 마나 회복 옵션도 완드에서 비교.</p></div>
+<div class="row"><strong>투구</strong><p>Idol of Eeshta — 스킬 비용 15% 감소. The Vertex 홈 조건을 확인.</p></div>
+<div class="row"><strong>장갑</strong><p>Fenumus' Rune of Draining + Fenumus' Rune of Spinning — Doedre's Tenure에 제시된 소켓 조합.</p></div>
+<div class="row"><strong>장화</strong><p>Farrul's Rune of the Chase — 이동 속도 5% more.</p></div>
+<div class="row"><strong>보조무기</strong><p>Sunsplinter의 마나 보완 예시로 Greater Inspiration Rune. 순수 ES 집중구를 쓸 경우에는 부족한 옵션에 맞춰 다시 선택.</p></div>
+<div class="callout">Sunsplinter와 The Vertex에는 회피 수치가 붙을 수 있지만, 이 시트에서 회피 노드·혼의 춤·회피 회복을 방어축으로 쓰지는 않습니다. 두 부위의 피해/저주 보너스를 취할지, 순수 ES 집중구·희귀 투구로 바꿀지는 현재 캐릭터의 ES와 피해를 비교해서 결정해야 합니다.</div>
+</section>
+
+<section class="panel" id="tree">
+<h2>패시브 · 차율라 전직</h2>
+<p class="sub">여기는 자료가 확인되는 부분과 91레벨에 맞춰 조정해야 하는 부분을 나눴습니다. 잘못된 완성 노드 순서를 만들지 않습니다.</p>
+<div class="grid">
+ <div class="card"><div class="metric">91</div><b>현재 레벨 목표</b><p>96레벨 원본 119포인트 트리에서 5레벨을 덜 찍은 단계입니다. 모든 퀘스트 패시브 보상 완료를 가정하면 약 114포인트 수준으로 맞춥니다.</p></div>
+ <div class="card"><div class="metric">8/8</div><b>차율라 전직 목표</b><p>4차 시련까지 완료한 최종 전직 포인트를 기준으로 두되, 실제 보유 포인트에 맞춰 적용합니다.</p></div>
+ <div class="card"><div class="metric">ES</div><b>방어 우선 노드</b><p>회피·혼의 춤을 복사하지 않고 ES 최대치·회복·저항을 우선합니다.</p></div>
+</div>
+<h3>검증 가능한 핵심 노드/진행</h3>
+<div class="row"><strong>위축되는 분해</strong><p>65레벨 두꺼비 단계에서 선택하는 핵심 키스톤. 위축과 카오스 적중 피해 증폭을 연결합니다.</p></div>
+<div class="row"><strong>멸망의 속삭임</strong><p>Windscream의 추가 저주 옵션/노드로 두 번째 저주 운용을 가능하게 합니다. 실제 장화 옵션과 노드 중복 여부 확인.</p></div>
+<div class="row"><strong>Embrace the Night</strong><p>PoExile 단계별 가이드에서 88레벨 전환 때 찍는 노드입니다. 이 전환과 함께 Blasphemy·Temporal Chains·Mana Remnants를 내려놓고 Despair를 추가합니다.</p></div>
+<div class="callout warn"><b>91레벨 트리 경로 주의:</b> 참고 빌드의 완성 트리는 96레벨 119포인트이며, 원본 PoB 제목도 하이브리드입니다. 이 트리의 회피/생명력 노드를 복사하지 않습니다. 현재 캐릭터의 패시브 화면 또는 ES 전용 PoB가 확인되기 전까지 개별 노드 환불 순서를 추측해 확정하지 않습니다.</div>
+<div class="links">
+<a class="link" href="https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/?stage=endgame" target="_blank" rel="noopener noreferrer">PoExile 패시브 진행표 ↗</a>
+<a class="link" href="https://poe.ninja/poe2/pob/32d33" target="_blank" rel="noopener noreferrer">91레벨 프로필(혼합 방어 주의) ↗</a>
+</div>
+<h3>전직 포인트</h3>
+<table><thead><tr><th>순서</th><th>선택</th><th>목적</th></tr></thead><tbody>
+<tr><td>1차</td><td>기술 속도 → 깨어나는 꿈</td><td>차원 침범 획득</td></tr>
+<tr><td>2차</td><td>기술 속도 → 몽환/힘의 선택</td><td>차율라 불꽃을 보라색으로 전환하고 잔재 회수 보완</td></tr>
+<tr><td>3차</td><td>카오스 피해 → 카오스의 실</td><td>카오스 피해 확장</td></tr>
+<tr><td>4차</td><td>카오스 저항 → 차율라의 선물</td><td>최대 카오스 저항·물리 피해 전환</td></tr>
+</tbody></table>
+</section>
+
+<section class="panel" id="play">
+<h2>실전 운용 · 생존 체크</h2>
+<h3>맵핑</h3>
+<div class="row"><strong>1</strong><p>몹 무리에 원소 약화를 시전합니다.</p></div>
+<div class="row"><strong>2</strong><p>주문 연쇄가 저주 지대를 여러 개 깔고, 오래된 지대가 제거되면서 닥쳐오는 멸망이 폭발합니다.</p></div>
+<div class="row"><strong>3</strong><p>도이드리의 파멸이 소환한 마녀 두꺼비가 남은 몬스터를 추적해 자폭합니다.</p></div>
+<div class="row"><strong>4</strong><p>폭발을 기다리느라 멈춰 서지 말고 다음 무리로 이동합니다. 보라색 불꽃은 안전할 때 회수합니다.</p></div>
+<h3>보스</h3>
+<div class="row"><strong>1</strong><p>절망을 먼저 적용해 보스 카오스 저항을 낮춥니다.</p></div>
+<div class="row"><strong>2</strong><p>원소 약화를 반복해 저주 지대와 폭발을 겹칩니다.</p></div>
+<div class="row"><strong>3</strong><p>마나가 마르면 플라스크를 사용하고 패턴을 피하면서 회복 시간을 만듭니다.</p></div>
+<h3>사망 원인 점검</h3>
+<table><thead><tr><th>문제</th><th>먼저 확인할 것</th></tr></thead><tbody>
+<tr><td>한 방에 죽음</td><td>몸통 ES, 화염/냉기/번개 저항 상한, 기절 한계치</td></tr>
+<tr><td>카오스 피해에 죽음</td><td>카오스 저항 및 관련 전직/장비 옵션</td></tr>
+<tr><td>보스에서 마나 고갈</td><td>효율 II, 처치 시 마나 회복은 보스에선 발동하지 않으므로 마나 플라스크 준비</td></tr>
+<tr><td>딜이 부족함</td><td>원소 약화 스킬 레벨, 저주 지대 중첩/범위, Doedre's Undoing 보조 여부</td></tr>
+</tbody></table>
+</section>
+
+<section class="panel" id="sources">
+<h2>빌드 사이트 · 유튜버 교차검증</h2>
+<p class="sub">확인한 자료의 적용 범위를 표시했습니다. 서로 다른 전직·방어 구조를 하나로 합치지 않습니다.</p>
+<table><thead><tr><th>출처</th><th>확인 내용</th><th>적용</th></tr></thead><tbody>
+<tr><td><a href="https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/?stage=endgame" target="_blank">PoExile · INEDEVKA ↗</a></td><td>원소 약화/절망 젬 링크, 88레벨 전환, Vile Robe ES, 완드/투구/장갑/장화, 룬·우상. 다만 원본 저자 최종 PoB는 96레벨 하이브리드로 표기.</td><td>젬·작동 방식만 적용. 하이브리드 트리/완성 장비 그대로 복사하지 않음.</td></tr>
+<tr><td><a href="https://poe.ninja/poe2/pob/32d33" target="_blank">PoE Ninja · 91레벨 차율라 ↗</a></td><td>레벨 91 실제 프로필 예시: 생명력 1,384 / ES 5,744 / 회피 1,228. 원소 약화 2.0M 표기.</td><td>비교만. 생명력·회피·ES를 함께 쓰므로 ES 메인으로 그대로 복사하지 않음.</td></tr>
+<tr><td><a href="https://poe.ninja/poe2/pob/2f602" target="_blank">PoE Ninja · 90레벨 하이브리드 ↗</a></td><td>생명력 1,256 / ES 3,257 / 회피 2,626.</td><td>별도 하이브리드 시트로 분리.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=0AhXsfTiqfs" target="_blank">냥현이 · 12월 25일 원버튼 가이드 ↗</a></td><td>차율라 도이드리 원버튼 구조와 가성비 빌드업 설명.</td><td>메인 피해 구조와 전환 아이디어 확인.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JQBvAAi8ieA" target="_blank">냥현이 · 12월 24일 절망 40 가이드 ↗</a></td><td>절망에 도이드리를 옮기는 중자본 1버튼 변형, 레벨 40 저주 빌드업 설명.</td><td>별도 공격형 전환 후보. 현재 원소 약화 메인을 무조건 교체하지 않음.</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=KJU1oxDBfNw" target="_blank">썽아 · 12월 20일 도이드리 블러드메이지 ↗</a></td><td>도이드리 젬 링크와 오류 수정 안내. 원소 약화에는 범위 확대 II가 아닌 주문 연쇄를 사용한다고 설명.</td><td>젬 링크 교차확인만. 블러드메이지 생명력/마나/전직 빌드는 차율라에 적용하지 않음.</td></tr>
+<tr><td>Renton's GamePlay</td><td>검색 결과에서 요청한 채널/POE2 차율라 영상의 정확한 URL을 특정하지 못함.</td><td>근거에 임의로 넣지 않음. 정확한 영상 링크를 받으면 추가.</td></tr>
+</tbody></table>
+<div class="callout">세 유튜버와 사이트가 모두 동일한 91레벨 순수 ES 트리를 제시하는 상태는 아닙니다. 지금은 확인된 정보만 넣었고, 사용자 캐릭터의 패시브 화면/장비가 필요한 부분은 확인 전까지 '확정'이라고 표시하지 않았습니다.</div>
+<h3>참고 영상·빌드 주소</h3>
+<div class="links">
+<a class="link" href="https://www.youtube.com/watch?v=0AhXsfTiqfs" target="_blank">냥현이 원소 약화 원버튼 ↗</a>
+<a class="link" href="https://www.youtube.com/watch?v=JQBvAAi8ieA" target="_blank">냥현이 절망 40 전환 ↗</a>
+<a class="link" href="https://www.youtube.com/watch?v=KJU1oxDBfNw" target="_blank">썽아 도이드리 영상 ↗</a>
+<a class="link" href="https://poe2db.tw/Elemental_Weakness" target="_blank">PoE2DB 원소 약화 ↗</a>
+<a class="link" href="https://pobarchives.com/build/7Qn3ByJK" target="_blank">97레벨 14.24M 공격 특화 PoB ↗</a>
+</div>
+<p class="source-note">Renton's GamePlay는 현재 정확한 영상을 찾지 못했습니다. 다른 채널을 대신 넣거나 추정 링크를 만들지 않았습니다.</p>
+</section>
+
+<div class="foot">이 페이지는 기존 시세 감정기·기존 빌드 작업실의 데이터를 변경하지 않는 독립 참고 시트입니다.</div>
+</div>
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll('.tab')];
+ const panels=[...document.querySelectorAll('.panel')];
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+   buttons.forEach(item=>item.classList.toggle('active',item===button));
+   panels.forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
+ }));
+})();
+</script>
+</body>
+</html>
