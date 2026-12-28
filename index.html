@@ -22,6 +22,10 @@ header{height:70px;display:flex;align-items:center;justify-content:space-between
 .source{margin:28px 0 16px;padding:12px 14px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:10px;line-height:1.8}.source a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:17px 0 24px;color:var(--muted);font-size:9px;display:flex;justify-content:space-between}
 .panel{display:none}.panel.active{display:block}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:0 13px}.hero{padding:24px 0 17px}h1{font-size:23px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.tabs{overflow:auto}.tab{white-space:nowrap;padding:11px}.modlist{grid-template-columns:1fr}.status{font-size:0}.status:before{margin:0}footer{display:block;line-height:2}}
+
+/* 간단한 화면 구성 */
+.hero{padding:18px 0 12px}.hero .eyebrow,.hero p{display:none}h1{font-size:21px;margin:0}.tabs{margin-bottom:12px}.tab{padding:9px 12px}.toolbar{gap:7px;margin:10px 0}.field{min-height:36px;padding:8px 10px}.stats{display:none}.heading{margin:16px 0 9px}.heading h2{font-size:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.item{padding:9px;gap:8px}.item img,.placeholder{width:42px;height:42px}.itemname{font-size:11px}.price{font-size:13px;margin-top:4px}.meta{font-size:9px}.source{margin-top:18px}footer{padding:12px 0 18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:15px 0 10px}h1{font-size:19px}.status{display:none}.tabs{gap:0}.tab{padding:9px 10px;font-size:11px}.toolbar select.field{min-width:0;flex:1}.search{min-width:0}.source{font-size:9px}}
 </style></head><body><div class="wrap">
 <header><div class="brand"><div class="logo">P2</div><div><strong>POE2 <span style="color:var(--accent)">시세 도감</span></strong><small>ITEM DATABASE · COMMUNITY ECONOMY</small></div></div><div class="status" id="status">공개 데이터 확인 중</div></header>
 <section class="hero"><div class="eyebrow">PATH OF EXILE 2</div><h1>아이템과 시세를 <span style="color:var(--accent)">간편하게</span></h1><p>거래소에 접속하지 않고 공개 경제 데이터와 아이템 정보를 확인합니다.</p></section>
