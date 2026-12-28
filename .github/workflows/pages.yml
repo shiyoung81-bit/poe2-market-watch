@@ -28,3 +28,30 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-trade-api:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live trade search through Cloudflare Worker
+        shell: bash
+        run: |
+          set +e
+          BASE="https://rapid-night-bb00.shiyoung81.workers.dev"
+          LEAGUE="Conquerors%20of%20Wraeclast"
+          BODY='{"query":{"status":{"option":"online"},"name":"Mageblood","type":"Heavy Belt","stats":[{"type":"and","filters":[]}],"filters":{"trade_filters":{"filters":{}}}},"sort":{"price":"asc"}}'
+          for PATH in "/api/trade2/search/$LEAGUE" "/api/trade2/search/poe2/$LEAGUE"; do
+            echo "Testing POST $BASE$PATH"
+            OUT=$(mktemp)
+            CODE=$(curl -sS --max-time 25 -o "$OUT" -w "%{http_code}" -X POST "$BASE$PATH" -H "Accept: application/json" -H "Content-Type: application/json" --data "$BODY")
+            echo "HTTP_STATUS=$CODE"
+            head -c 2500 "$OUT"
+            echo
+            if [ "$CODE" = "200" ] && jq -e '.result | type == "array"' "$OUT" >/dev/null 2>&1; then
+              echo "TRADE_SEARCH_VALID_JSON=true"
+              echo "RESULT_COUNT=$(jq '.result | length' "$OUT")"
+              exit 0
+            fi
+          done
+          echo "TRADE_SEARCH_VALID_JSON=false"
+          exit 1
