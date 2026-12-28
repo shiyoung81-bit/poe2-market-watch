@@ -652,12 +652,13 @@ footer a{color:#477c36}
 <p class="source-note">Renton's GamePlay는 현재 정확한 영상을 찾지 못했습니다. 다른 채널을 대신 넣거나 추정 링크를 만들지 않았습니다.</p>
 </section>
 
-<div class="foot">이 페이지는 기존 시세 감정기·기존 빌드 작업실의 데이터를 변경하지 않는 독립 참고 시트입니다.</div>
+<footer class="build-footer">PoE2 차율라 원소 약화 · 에너지 보호막 중심 빌드 시트 · 기존 시세 검색 사이트와 동일한 디자인 시스템</footer>
+</main>
 </div>
 <script>
 (function(){
- const buttons=[...document.querySelectorAll('.tab')];
- const panels=[...document.querySelectorAll('.panel')];
+ const buttons=[...document.querySelectorAll('.build-tabs .tab')];
+ const panels=[...document.querySelectorAll('.build-panel')];
  buttons.forEach(button=>button.addEventListener('click',()=>{
    buttons.forEach(item=>item.classList.toggle('active',item===button));
    panels.forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
