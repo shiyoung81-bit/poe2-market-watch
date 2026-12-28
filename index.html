@@ -378,6 +378,41 @@ footer a{color:#477c36}
 .passive-image-gallery figcaption{margin:6px 2px 1px;color:#71816e;font-size:9px;line-height:1.5}
 @media(max-width:520px){.passive-image-gallery{grid-template-columns:1fr}.passive-image-gallery figure:first-child img,.passive-image-gallery figure:nth-child(2) img{height:190px}}
 
+
+/* Layout overflow fix: size the build workspace by its available width */
+#build-page{container-type:inline-size;min-width:0;width:100%}
+#build-page *,#build-page *::before,#build-page *::after{box-sizing:border-box}
+#build-page .build-layout{display:grid;width:100%;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#build-page .build-column{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}
+#build-page .build-card,#build-page .build-import-panel{width:100%;max-width:100%;min-width:0}
+#build-page .build-fields,#build-page .skill-fields,#build-page .skill-editor,#build-page .skill-entry{width:100%;max-width:100%;min-width:0}
+#build-page .build-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#build-page .build-fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#build-page .build-fields>.build-label,#build-page .skill-fields>label{min-width:0;max-width:100%}
+#build-page .build-label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#build-page .build-label input,#build-page .build-label textarea,
+#build-page .skill-fields input,#build-page #buildImportText,
+#build-page .build-toolbar-actions select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#build-page .build-fields input{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#build-page .skill-entry-head,#build-page .skill-entry-identity{min-width:0;max-width:100%}
+#build-page .skill-entry-identity strong{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#build-page .support-preview{display:flex;flex-wrap:wrap;min-width:0;max-width:100%;overflow:hidden}
+#build-page .support-gem-chip{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#build-page .passive-visual-panel,#build-page .passive-image-gallery{min-width:0;max-width:100%}
+#build-page .passive-image-gallery img{display:block;max-width:100%}
+@container (max-width: 1120px){
+  #build-page .build-layout{grid-template-columns:minmax(0,1fr)}
+  #build-page .build-column{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width: 600px){
+  #build-page .build-fields.two{grid-template-columns:minmax(0,1fr)}
+  #build-page .build-fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #build-page .skill-fields{grid-template-columns:minmax(0,1fr)}
+  #build-page .skill-fields .wide{grid-column:auto}
+  #build-page .build-section-title{flex-wrap:wrap}
+  #build-page .build-toolbar-actions{width:100%;min-width:0}
+}
+
 </style>
 </head>
 <body>
