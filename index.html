@@ -275,7 +275,7 @@ function translateModifierLine(raw){
  var clean=cleanGameMarkup(raw);
  if(translations&&translations.toFrench){
   var key=statKey(clean),template=translations.toFrench[key];
-  if(template){
+  if(template&&/[가-힣]/.test(template)){
    var nums=numericValues(clean),templateKey=statKey(template);
    var formList=(translations.forms&&translations.forms[templateKey])||(translations.shownForms&&translations.shownForms[templateKey])||[];
    var form=formList.find(function(entry){return entry[0]===key;});
