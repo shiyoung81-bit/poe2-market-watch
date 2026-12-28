@@ -248,6 +248,73 @@ footer{border-color:#d5e1d1;color:#849184}
 footer a{color:#477c36}
 @media(max-width:520px){.header-state{background:transparent;border-color:transparent}.search-panel{background:#fff}}
 
+
+/* 빌드 분석 탭 */
+[hidden]{display:none!important}
+.main-tabs{display:flex;gap:8px;margin:0 0 26px;padding:5px;width:max-content;max-width:100%;border:1px solid #d3dfcf;border-radius:12px;background:#e6eee2}
+.main-tab{border:0;border-radius:8px;padding:10px 18px;background:transparent;color:#617260;font-size:12px;font-weight:800}
+.main-tab.active{background:#fff;color:#356d2c;box-shadow:0 2px 8px #263c2514}
+.page-view{min-width:0}
+.build-hero h1{margin-top:10px}
+.build-template-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0 16px}
+.build-template{display:block;min-width:0;text-align:left;padding:15px;border:1px solid #d5e0d1;border-radius:12px;background:#fff;color:#293a2c;transition:.15s}
+.build-template:hover,.build-template.selected{border-color:#8bb477;background:#f8fcf5;box-shadow:0 0 0 2px #82ad6918}
+.build-template strong{display:block;font-size:13px;margin:7px 0 4px}
+.build-template small{display:block;color:#788777;font-size:10px;line-height:1.6}
+.template-kicker,.section-kicker{display:block;color:#668b51;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.build-import-panel,.build-card{padding:18px;border:1px solid #d5e0d1;border-radius:14px;background:#fff;box-shadow:0 4px 16px #263c2508}
+.build-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.build-section-title h2,.build-toolbar h2{margin:4px 0 0;font-size:15px;color:#2d402f}
+.section-note,.analysis-live{font-size:9px;color:#899687}
+#buildImportText{width:100%;resize:vertical;min-height:74px;padding:11px 12px;border:1px solid #d2ddce;border-radius:9px;background:#f7faf5;color:#2b3b2d;font:11px/1.6 ui-monospace,monospace;outline:none}
+#buildImportText:focus,.build-label input:focus,.build-label textarea:focus{border-color:#83ab6f;box-shadow:0 0 0 3px #83ab6f20}
+.build-button-row,.build-toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.build-button-row{margin-top:9px}
+.action-button,.small-action{border:1px solid #d0ddca;border-radius:8px;padding:8px 11px;background:#f5f9f2;color:#476b3b;font-size:10px;font-weight:800}
+.action-button.primary{background:#568c3d;border-color:#568c3d;color:#fff}
+.action-button:hover,.small-action:hover{filter:brightness(.97);border-color:#94b783}
+.help-text{margin:10px 0 0;color:#7f8c7d;font-size:10px;line-height:1.7}
+.build-notice{margin-top:10px;padding:9px 11px;border-radius:8px;background:#f0f6eb;color:#526d48;font-size:10px;line-height:1.6}
+.build-notice.error{background:#fff1ee;color:#a24b40}
+.build-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:29px 0 13px}
+.build-toolbar-actions select{max-width:180px;height:34px;padding:0 8px;border:1px solid #d2ddce;border-radius:8px;background:#fff;color:#445746;font-size:10px}
+.build-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:13px;align-items:start}
+.build-column{display:grid;gap:13px;min-width:0}
+.build-card{padding:17px}
+.build-label{display:block;margin:11px 0 0;color:#687968;font-size:10px;font-weight:700}
+.build-label input,.build-label textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #d6e0d2;border-radius:8px;background:#f9fbf7;color:#26372a;font:11px/1.55 inherit;outline:none}
+.build-label input{height:36px}
+.build-label textarea{min-height:74px;resize:vertical}
+.build-fields{display:grid;gap:8px}
+.build-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.build-fields.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.build-fields .build-label{min-width:0}
+.build-fields input{min-width:0;padding:8px}
+.resist-fields{margin-top:7px}
+.skill-editor{display:grid;gap:8px}
+.skill-entry{padding:10px;border:1px solid #dce6d8;border-radius:10px;background:#f8fbf6}
+.skill-entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.skill-entry-head strong{font-size:11px;color:#3b5935}
+.remove-skill{border:0;background:transparent;color:#a65b50;font-size:10px}
+.skill-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.skill-fields label{display:block;color:#7a8878;font-size:9px}
+.skill-fields input{width:100%;height:32px;margin-top:4px;padding:6px 8px;border:1px solid #d8e2d4;border-radius:7px;background:#fff;color:#293a2c;font-size:10px;outline:none}
+.skill-fields .wide{grid-column:1/-1}
+.analysis-card{background:#f9fcf7}
+.analysis-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.analysis-metrics>div{padding:10px;border:1px solid #e0e9dc;border-radius:9px;background:#fff}
+.analysis-metrics small{display:block;color:#829080;font-size:9px}
+.analysis-metrics strong{display:block;margin-top:3px;color:#386d30;font-size:14px}
+.build-checks{margin-top:10px;display:grid;gap:5px}
+.build-checks p{margin:0;color:#829080;font-size:10px}
+.build-check{padding:7px 9px;border-radius:7px;background:#fff;border:1px solid #e1e9dd;color:#526452;font-size:10px;line-height:1.55}
+.build-check.warn{background:#fff8ed;border-color:#f0dfbd;color:#8c6830}
+.build-check.ok{background:#f0f7eb;border-color:#d5e7ca;color:#4c733e}
+.build-footnote{margin:15px 2px 0;color:#8a9688;font-size:9px;line-height:1.7}
+.build-footnote a{color:#4c8039}
+@media(max-width:760px){.build-layout{grid-template-columns:1fr}.build-template-row{grid-template-columns:1fr 1fr}.build-template:last-child{grid-column:1/-1}}
+@media(max-width:520px){.main-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.main-tab{padding:10px 7px}.build-template-row{grid-template-columns:1fr}.build-template:last-child{grid-column:auto}.build-toolbar{align-items:flex-start;flex-direction:column}.build-toolbar-actions{width:100%}.build-toolbar-actions select{flex:1;max-width:none}.build-card,.build-import-panel{padding:14px}.build-fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-fields{grid-template-columns:1fr}.skill-fields .wide{grid-column:auto}.section-note{max-width:120px;text-align:right}}
+
 </style>
 </head>
 <body>
@@ -257,6 +324,11 @@ footer a{color:#477c36}
   <div class="header-state"><span class="dot" id="state-dot"></span><span id="state-text">데이터 준비 중</span></div>
 </header>
 <main>
+  <nav class="main-tabs" aria-label="주요 메뉴">
+    <button class="main-tab active" type="button" data-page="price-page">시세 검색</button>
+    <button class="main-tab" type="button" data-page="build-page">빌드 분석 · 관리</button>
+  </nav>
+  <div id="price-page" class="page-view active">
   <div class="eyebrow">POE2 UNIQUE ITEM LOOKUP</div>
   <h1>아이템 이름으로<br>시세와 옵션을 확인하세요.</h1>
   <p class="sub">전체 고유 장비에서 검색하고, PoE.Ninja 공개 시세와 아이템 옵션을 한 번에 확인합니다.</p>
@@ -297,6 +369,118 @@ footer a{color:#477c36}
   <section>
     <div class="section-head"><h2 id="results-title">검색 결과</h2><span id="result-count">검색어를 입력하세요</span></div>
     <div class="results" id="results"><div class="empty"><strong>찾을 아이템 이름을 입력하세요.</strong>입력하는 동안 전체 장비 이름이 자동완성됩니다.</div></div>
+  </section>
+</div>
+  <section id="build-page" class="page-view" hidden>
+    <div class="build-hero">
+      <div class="eyebrow">POE2 BUILD WORKSPACE</div>
+      <h1>내 빌드를 분석하고<br>스킬과 패시브를 관리하세요.</h1>
+      <p class="sub">대표 빌드를 불러오거나 직접 구성하고, 장비·젬 연결·패시브·운용 순서를 한곳에서 관리합니다.</p>
+    </div>
+    <div class="build-template-row">
+      <button type="button" class="build-template selected" data-template="chayula">
+        <span class="template-kicker">대표 예시 · 기본 선택</span>
+        <strong>차율라 아이스 샷</strong>
+        <small>빙결 누적 → 완벽한 타이밍의 저격 / 차율라 화염 중첩</small>
+      </button>
+      <button type="button" class="build-template" data-template="deadeye">
+        <span class="template-kicker">대표 예시</span>
+        <strong>데드아이 아이스 샷</strong>
+        <small>빠른 투사체 맵핑 / 빙결 후 저격으로 보스 폭딜</small>
+      </button>
+      <button type="button" class="build-template" data-template="blank">
+        <span class="template-kicker">직접 구성</span>
+        <strong>새 빌드 만들기</strong>
+        <small>직업부터 스킬·패시브까지 직접 입력</small>
+      </button>
+    </div>
+    <section class="build-import-panel">
+      <div class="build-section-title"><div><span class="section-kicker">IMPORT / EXPORT</span><h2>빌드 코드 또는 공유 링크</h2></div><span class="section-note">JSON 자동 불러오기 · 링크/원본 코드 보관</span></div>
+      <textarea id="buildImportText" rows="3" placeholder="이 사이트에서 내보낸 JSON, 빌드 공유 링크 또는 Path of Building 코드를 붙여넣으세요."></textarea>
+      <div class="build-button-row">
+        <button class="action-button primary" id="buildImportBtn" type="button">불러오기</button>
+        <button class="action-button" id="buildExportBtn" type="button">JSON 내보내기</button>
+        <button class="action-button" id="buildCopyBtn" type="button">JSON 복사</button>
+      </div>
+      <p class="help-text">JSON은 입력 항목으로 자동 반영됩니다. 외부 빌드 링크와 Path of Building 압축 코드는 원본 보관이 가능하며, 이 버전에서는 외부 사이트의 코드를 자동 해독하지 않습니다. 해당 빌드는 아래 편집 항목에 직접 정리할 수 있습니다.</p>
+      <div id="buildNotice" class="build-notice" role="status">차율라 아이스 샷 예시가 준비되어 있습니다. 필요한 항목을 수정한 뒤 저장하세요.</div>
+    </section>
+
+    <div class="build-toolbar">
+      <div><span class="section-kicker">MY BUILDS</span><h2>빌드 작업 공간</h2></div>
+      <div class="build-toolbar-actions">
+        <select id="savedBuildSelect" aria-label="저장된 빌드"><option value="">저장된 빌드 선택</option></select>
+        <button type="button" class="action-button primary" id="saveBuildBtn">이 빌드 저장</button>
+        <button type="button" class="action-button" id="deleteBuildBtn">삭제</button>
+      </div>
+    </div>
+
+    <div class="build-layout">
+      <div class="build-column">
+        <section class="build-card">
+          <div class="build-section-title"><div><span class="section-kicker">BUILD PROFILE</span><h2>빌드 기본 정보</h2></div></div>
+          <label class="build-label">대표 빌드명<input id="bf-name" data-field="name" placeholder="예: 차율라 아이스 샷"></label>
+          <div class="build-fields two">
+            <label class="build-label">직업<input id="bf-className" data-field="className" placeholder="예: 몽크"></label>
+            <label class="build-label">전직<input id="bf-ascendancy" data-field="ascendancy" placeholder="예: 차율라의 사도"></label>
+            <label class="build-label">레벨<input id="bf-level" data-field="level" placeholder="예: 85"></label>
+            <label class="build-label">예산<input id="bf-budget" data-field="budget" placeholder="예: 저예산 / 고예산"></label>
+            <label class="build-label">주요 목표<input id="bf-goal" data-field="goal" placeholder="예: 맵핑 + 보스"></label>
+            <label class="build-label">참고 링크<input id="bf-source" data-field="source" placeholder="빌드 가이드 주소"></label>
+          </div>
+        </section>
+
+        <section class="build-card">
+          <div class="build-section-title"><div><span class="section-kicker">GEM SETUP</span><h2>스킬젬 및 보조젬 연결</h2></div><button type="button" class="small-action" id="addSkillBtn">＋ 스킬 추가</button></div>
+          <p class="help-text">스킬별 보조젬을 쉼표로 구분해 입력하세요. 역할과 실제 사용 순서도 기록할 수 있습니다.</p>
+          <div id="skillEditor" class="skill-editor"></div>
+        </section>
+
+        <section class="build-card">
+          <div class="build-section-title"><div><span class="section-kicker">PASSIVE TREE</span><h2>패시브 트리 운영</h2></div></div>
+          <label class="build-label">핵심 패시브 노드<textarea id="bf-passives" data-field="passives" rows="4" placeholder="핵심 노드를 줄마다 입력"></textarea></label>
+          <label class="build-label">패시브 투자 순서<textarea id="bf-passiveOrder" data-field="passiveOrder" rows="5" placeholder="레벨 구간별 투자 우선순위"></textarea></label>
+          <label class="build-label">전직 패시브 순서<textarea id="bf-ascendancyOrder" data-field="ascendancyOrder" rows="4" placeholder="전직 노드와 선택 이유"></textarea></label>
+        </section>
+      </div>
+
+      <div class="build-column">
+        <section class="build-card">
+          <div class="build-section-title"><div><span class="section-kicker">BUILD MECHANIC</span><h2>빌드 메커니즘</h2></div></div>
+          <label class="build-label">핵심 작동 원리<textarea id="bf-mechanic" data-field="mechanic" rows="6" placeholder="이 빌드의 피해 구조, 자원 생성, 상태 이상 및 시너지"></textarea></label>
+          <label class="build-label">실전 운용법<textarea id="bf-rotation" data-field="rotation" rows="7" placeholder="맵핑과 보스전의 실제 스킬 사용 순서"></textarea></label>
+          <label class="build-label">보스전 요령<textarea id="bf-boss" data-field="boss" rows="4" placeholder="보스 패턴 대응, 딜 타이밍, 주의점"></textarea></label>
+        </section>
+
+        <section class="build-card">
+          <div class="build-section-title"><div><span class="section-kicker">GEAR & DEFENCE</span><h2>장비 우선순위 및 방어 점검</h2></div></div>
+          <label class="build-label">추천 장비와 옵션<textarea id="bf-gear" data-field="gear" rows="5" placeholder="무기, 방어구, 장신구의 우선 옵션"></textarea></label>
+          <div class="build-fields four">
+            <label class="build-label">힘<input type="number" min="0" data-stat="strength" placeholder="—"></label>
+            <label class="build-label">민첩<input type="number" min="0" data-stat="dexterity" placeholder="—"></label>
+            <label class="build-label">지능<input type="number" min="0" data-stat="intelligence" placeholder="—"></label>
+            <label class="build-label">정신력<input type="number" min="0" data-stat="spirit" placeholder="—"></label>
+          </div>
+          <div class="build-fields four resist-fields">
+            <label class="build-label">화염 저항<input type="number" data-stat="fireRes" placeholder="—"></label>
+            <label class="build-label">냉기 저항<input type="number" data-stat="coldRes" placeholder="—"></label>
+            <label class="build-label">번개 저항<input type="number" data-stat="lightningRes" placeholder="—"></label>
+            <label class="build-label">카오스 저항<input type="number" data-stat="chaosRes" placeholder="—"></label>
+          </div>
+          <label class="build-label">생존 운영 및 보완점<textarea id="bf-defence" data-field="defence" rows="4" placeholder="생명력/에너지 보호막, 회피, 저항, 회복 수단"></textarea></label>
+        </section>
+        <section class="build-card analysis-card">
+          <div class="build-section-title"><div><span class="section-kicker">QUICK REVIEW</span><h2>빌드 점검</h2></div><span class="analysis-live">입력 내용 자동 반영</span></div>
+          <div class="analysis-metrics">
+            <div><small>등록 스킬</small><strong id="review-skill-count">0개</strong></div>
+            <div><small>핵심 패시브</small><strong id="review-passive-count">0개</strong></div>
+            <div><small>전직</small><strong id="review-ascendancy">미입력</strong></div>
+          </div>
+          <div id="buildChecks" class="build-checks"><p>능력치와 저항을 입력하면 점검 항목이 표시됩니다.</p></div>
+        </section>
+      </div>
+    </div>
+    <div class="build-footnote">참고 자료: <a href="https://mobalytics.gg/poe-2/builds/resurrect-chayula-ice-shot" target="_blank" rel="noopener noreferrer">차율라 아이스 샷 빌드</a> · <a href="https://timesaver.gg/guides/poe-2/monk/builds/ice-shot-acolyte-of-chayula" target="_blank" rel="noopener noreferrer">젬·전직·패시브 가이드</a>. 빌드 정보는 패치와 장비 수준에 따라 달라질 수 있습니다.</div>
   </section>
 </main>
 <footer>
@@ -574,6 +758,183 @@ document.addEventListener('click',function(event){
 });
 start();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+var STORE='p2mw-build-workspace-v1';
+var SAVED='p2mw-saved-builds-v1';
+var $=function(id){return document.getElementById(id);};
+var starter={
+ name:'차율라 아이스 샷 · 빙결 저격 빌드',
+ className:'몽크',
+ ascendancy:'차율라의 사도',
+ level:'60~90',
+ budget:'저예산 시작 · 장비 업그레이드형',
+ goal:'맵핑 + 보스',
+ source:'https://mobalytics.gg/poe-2/builds/resurrect-chayula-ice-shot',
+ mechanic:'아이스 샷으로 냉기 피해와 빙결을 쌓고, 적이 얼어붙은 순간 저격을 정확한 타이밍에 발사해 빙결을 소모하며 큰 폭발 피해를 줍니다. 차율라의 꿈(Into the Breach)으로 생성되는 차율라의 불꽃을 회수하고, 꿈결몽환(Lucid Dreaming)의 힘 선택으로 보라색 불꽃을 만들어 추가 카오스 피해 중첩을 얻습니다. 앙심(Embitter) 보조로 추가 피해를 냉기 쪽으로 전환해 빙결 시너지에 연결합니다. 불꽃은 계속 주워야 하므로 이동과 공격을 함께 운영해야 합니다.',
+ rotation:'맵핑: ① 이동하면서 아이스 샷으로 몬스터 무리를 정리합니다. ② 빙결된 적이 산산조각 나면 얼음의 전령 효과로 주변 정리를 이어갑니다. ③ 차율라의 불꽃을 무리하지 않는 선에서 회수해 추가 피해 중첩을 유지합니다.\\n보스: ① 보스 등장 전 서리 폭탄과 회오리 사격을 준비합니다. ② 빙결 표식을 적용하고 아이스 샷으로 빙결을 쌓습니다. ③ 보스가 얼어붙으면 연발 사격을 사용한 뒤 저격을 완벽한 타이밍에 발사합니다. ④ 빙결이 풀리면 안전하게 거리를 벌려 다시 빙결을 쌓습니다.',
+ boss:'저격은 빙결된 대상에게 적중하도록 타이밍을 맞추는 것이 핵심입니다. 보스 공격을 피하려고 이동해야 할 때는 불꽃 회수나 차징을 포기하고 생존을 우선하세요. 빙결이 걸리지 않은 상태에서 저격을 낭비하지 마세요.',
+ passives:'흐르는 물처럼 (Flow Like Water)\\n흐름의 경지 (Flow State)\\n마음챙김 (Mindful Awareness)\\n안개처럼 걷기 (Step Like Mist)\\n산의 정수 (Essence of the Mountain)\\n관통하는 얼음 (Piercing Ice)\\n깊은 동결 (Deep Freeze)\\n원소 조율 (Harness the Elements)\\n깃털 장식 (Feathered Fletching)\\n빠른 손가락 (Quick Fingers)',
+ passiveOrder:'초반: 민첩·지능 요구치를 먼저 맞추고 이동/행동 속도와 기본 생존 노드를 확보합니다.\\n중반: 흐르는 물처럼, 흐름의 경지, 마음챙김, 안개처럼 걷기, 산의 정수 등 수도사 시작 구역의 효율 노드를 연결합니다.\\n후반: 냉기 관통과 빙결 효과(관통하는 얼음, 깊은 동결), 투사체/활 피해(깃털 장식, 빠른 손가락)를 확보합니다.\\n마무리: 장비가 갖춰진 뒤 생존 노드와 에너지 보호막 관련 노드를 보강합니다. 실제 패시브 경로는 현재 레벨과 장비에 맞춰 조정하세요.',
+ ascendancyOrder:'1. 깨어나는 꿈: 차율라의 불꽃을 만드는 차원 침범을 활성화합니다.\\n2. 몽환: 힘 선택으로 불꽃을 보라색으로 바꿔 추가 피해 중첩을 노립니다.\\n3. 차율라의 선물: 카오스 저항과 최대 카오스 저항을 보강합니다.\\n4. 마지막 선택: 피해를 더 원하면 꿈꾸는 자의 전령, 생존을 원하면 수호자 계열 선택지를 검토합니다.',
+ gear:'무기: 현재 예산에서 가능한 가장 높은 물리 피해의 활을 우선합니다. 이후 추가 냉기 피해, 투사체 스킬 레벨, 공격 속도를 봅니다.\\n화살통: 활 공격 피해, 공격 속도, 투사체 관련 옵션을 우선합니다.\\n방어구: 생명력/에너지 보호막/회피 기반을 맞추고 이동 속도 신발을 우선 확보합니다.\\n장신구: 민첩·지능 요구치, 원소 저항, 공격 시 물리/냉기 추가 피해를 보충합니다.\\n고유 장비는 필수로 고정하지 말고, 저예산 단계에서는 희귀 장비로 저항과 능력치를 먼저 완성합니다.',
+ defence:'화염·냉기·번개 저항은 우선 75%를 목표로 확인합니다. 카오스 저항은 장비와 전직 선택에 따라 별도 점검합니다. 활의 민첩 요구치와 보조젬의 능력치 요구치를 장비 교체 후 다시 확인하세요. 정신력 예약량을 계산해 오라/버프를 무리하게 켜지 않습니다.',
+ stats:{strength:'',dexterity:'',intelligence:'',spirit:'',fireRes:'',coldRes:'',lightningRes:'',chaosRes:''},
+ skills:[
+  {name:'아이스 샷',role:'주력 맵핑 · 빙결 누적',supports:'원소 무기 보조 II, 신속한 공격 II, 갈래, 앙심',usage:'일반 몬스터와 보스 모두에게 빙결을 쌓는 기본 공격'},
+  {name:'저격',role:'빙결 소비 · 보스 핵심 피해',supports:'기회의 창 II, 집중된 범위, 원소 무기 보조 II, 원소 집중',usage:'대상이 빙결된 순간 완벽한 타이밍으로 발사'},
+  {name:'차원 침범',role:'차율라 불꽃 생성',supports:'조화로운 잔재 II',usage:'주변 불꽃을 확인하고 안전할 때 회수'},
+  {name:'얼음의 전령',role:'맵핑 보조',supports:'확대된 범위 II',usage:'빙결 및 처치 연쇄로 무리 정리'},
+  {name:'빙결 표식',role:'보스 보조',supports:'지속 시간 증가 I',usage:'보스전에서 빙결을 쌓기 전 적용'},
+  {name:'연발 사격',role:'저격 전 공격 강화',supports:'지속 충전',usage:'격분 충전을 소비해 다음 공격 반복 횟수 증가'},
+  {name:'회오리 사격',role:'보스 보조 · 투사체 증폭',supports:'과잉 II, 앙심',usage:'회오리를 만든 뒤 그 안으로 아이스 샷을 발사'}
+ ]
+};
+var data=loadDraft();
+var selectedTemplate='chayula';
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function loadDraft(){try{var v=JSON.parse(localStorage.getItem(STORE)||'null');return v&&typeof v==='object'?Object.assign(clone(starter),v):clone(starter);}catch(e){return clone(starter);}}
+function notify(text,error){var n=$('buildNotice');n.textContent=text;n.className='build-notice'+(error?' error':'');}
+function persistDraft(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}}
+function countLines(s){return String(s||'').split(/\n|,/).map(function(x){return x.trim();}).filter(Boolean).length;}
+function populate(){
+ ['name','className','ascendancy','level','budget','goal','source','mechanic','rotation','boss','passives','passiveOrder','ascendancyOrder','gear','defence'].forEach(function(k){var el=$('bf-'+k);if(el)el.value=data[k]||'';});
+ Object.keys(data.stats||{}).forEach(function(k){var el=document.querySelector('[data-stat="'+k+'"]');if(el)el.value=data.stats[k]==null?'':data.stats[k];});
+ renderSkills();refreshReview();persistDraft();
+}
+function renderSkills(){
+ var box=$('skillEditor');
+ box.innerHTML=(data.skills||[]).map(function(skill,i){
+  return '<div class="skill-entry" data-skill-index="'+i+'"><div class="skill-entry-head"><strong>스킬 '+(i+1)+'</strong><button type="button" class="remove-skill" data-remove-skill="'+i+'">삭제</button></div><div class="skill-fields">'+
+   '<label>스킬젬<input data-skill-field="name" value="'+esc(skill.name)+'" placeholder="스킬젬 이름"></label>'+
+   '<label>역할<input data-skill-field="role" value="'+esc(skill.role)+'" placeholder="주력 / 보조 / 이동"></label>'+
+   '<label class="wide">연결 보조젬<input data-skill-field="supports" value="'+esc(skill.supports)+'" placeholder="보조젬을 쉼표로 구분"></label>'+
+   '<label class="wide">사용 상황<input data-skill-field="usage" value="'+esc(skill.usage)+'" placeholder="언제 어떻게 사용하는지"></label>'+
+  '</div></div>';
+ }).join('')||'<p class="help-text">아직 등록된 스킬이 없습니다. 스킬 추가를 눌러 등록하세요.</p>';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function refreshReview(){
+ $('review-skill-count').textContent=(data.skills||[]).filter(function(s){return (s.name||'').trim();}).length+'개';
+ $('review-passive-count').textContent=countLines(data.passives)+'개';
+ $('review-ascendancy').textContent=data.ascendancy||'미입력';
+ var checks=[];
+ ['fireRes','coldRes','lightningRes'].forEach(function(k,i){
+  var labels=['화염','냉기','번개'],v=data.stats&&data.stats[k];
+  if(v===''||v==null)checks.push('<div class="build-check">○ '+labels[i]+' 저항: 수치 미입력</div>');
+  else if(Number(v)<75)checks.push('<div class="build-check warn">△ '+labels[i]+' 저항 '+esc(v)+'% · 일반적인 최종 저항 목표 75%보다 낮음</div>');
+  else checks.push('<div class="build-check ok">✓ '+labels[i]+' 저항 '+esc(v)+'%</div>');
+ });
+ var chaos=data.stats&&data.stats.chaosRes;
+ if(chaos!==''&&chaos!=null)checks.push('<div class="build-check">'+(Number(chaos)<0?'△':'✓')+' 카오스 저항 '+esc(chaos)+'% · 빌드/장비에 맞춰 별도 관리</div>');
+ var dex=data.stats&&data.stats.dexterity;
+ if(dex!==''&&dex!=null)checks.push('<div class="build-check">민첩 '+esc(dex)+' · 활과 젬 요구 능력치에 맞는지 확인</div>');
+ var spirit=data.stats&&data.stats.spirit;
+ if(spirit!==''&&spirit!=null)checks.push('<div class="build-check">정신력 '+esc(spirit)+' · 버프/오라 예약량과 비교</div>');
+ if(!checks.length)checks.push('<p>능력치와 저항을 입력하면 점검 항목이 표시됩니다.</p>');
+ $('buildChecks').innerHTML=checks.join('');
+}
+function applyTemplate(which){
+ selectedTemplate=which;
+ document.querySelectorAll('.build-template').forEach(function(b){b.classList.toggle('selected',b.dataset.template===which);});
+ if(which==='blank'){
+  data={name:'새 빌드',className:'',ascendancy:'',level:'',budget:'',goal:'',source:'',mechanic:'',rotation:'',boss:'',passives:'',passiveOrder:'',ascendancyOrder:'',gear:'',defence:'',stats:{},skills:[]};
+  notify('빈 빌드를 만들었습니다. 직업과 스킬부터 입력하세요.');
+ }else if(which==='deadeye'){
+  data=clone(starter);
+  data.name='데드아이 아이스 샷';
+  data.className='레인저';
+  data.ascendancy='데드아이';
+  data.source='https://mobalytics.gg/poe-2/builds/ice-shot-deadeye';
+  data.mechanic='아이스 샷으로 냉기 피해를 누적해 적을 빙결시키고, 보스가 얼어붙은 순간 저격으로 큰 피해를 줍니다. 차율라의 불꽃 중첩 대신 투사체 운용과 데드아이의 활/투사체 시너지를 중심으로 구성합니다.';
+  data.ascendancyOrder='데드아이 전직 노드는 선택한 최신 빌드 변형에 맞춰 입력하세요. 전직 세부 선택은 원본 빌드 단계와 장비 수준을 확인한 뒤 확정합니다.';
+  data.passives='활 피해와 투사체 노드\\n냉기 피해 및 빙결 노드\\n공격 속도와 명중 관련 노드\\n생명력/회피 등 생존 노드';
+  data.passiveOrder='초반에는 활 피해와 명중/공격 속도, 생존을 우선합니다.\\n중반부터 냉기 피해와 빙결 관련 노드를 확보합니다.\\n후반에는 투사체와 보스 피해를 보강하고 저항/생존 부족분을 메웁니다.';
+  data.skills=[
+   {name:'아이스 샷',role:'주력 맵핑 · 빙결 누적',supports:'원소 무기 보조 II, 신속한 공격 II, 갈래',usage:'일반 몬스터 무리를 빠르게 정리'},
+   {name:'저격',role:'보스 핵심 피해',supports:'기회의 창 II, 집중된 범위, 원소 집중',usage:'빙결된 적에게 타이밍을 맞춰 발사'},
+   {name:'얼음의 전령',role:'맵핑 연쇄',supports:'확대된 범위 II',usage:'빙결 처치 연쇄로 주변 무리 정리'}
+  ];
+ }else{
+  data=clone(starter);
+ }
+ populate();
+}
+function normalizeImported(obj){
+ if(obj.build&&typeof obj.build==='object')obj=obj.build;
+ var next=Object.assign(clone(starter),obj);
+ if(!Array.isArray(next.skills))next.skills=clone(starter.skills);
+ if(!next.stats||typeof next.stats!=='object')next.stats={};
+ return next;
+}
+function importText(){
+ var raw=$('buildImportText').value.trim();
+ if(!raw){notify('먼저 빌드 JSON, 공유 링크 또는 원본 코드를 붙여넣으세요.',true);return;}
+ try{
+  var obj=JSON.parse(raw);
+  if(!obj||typeof obj!=='object'||(!obj.name&&!obj.buildName&&!obj.build&&!obj.skills)){
+   throw new Error('빌드 형식 아님');
+  }
+  if(obj.buildName&&!obj.name)obj.name=obj.buildName;
+  data=normalizeImported(obj);selectedTemplate='custom';
+  document.querySelectorAll('.build-template').forEach(function(b){b.classList.remove('selected');});
+  populate();notify('JSON 빌드를 불러왔습니다. 입력값을 확인한 뒤 저장하세요.');
+ }catch(err){
+  data.source=raw;
+  populate();
+  if(/^https?:\/\//i.test(raw))notify('공유 링크를 출처 항목에 보관했습니다. 외부 페이지 데이터는 자동으로 읽지 않으므로 스킬·패시브를 편집기에 입력해 주세요.');
+  else notify('원본 코드를 출처 항목에 보관했습니다. 이 형식은 자동 해독하지 못해요. JSON 내보내기 형식은 자동 불러오기할 수 있습니다.',true);
+ }
+}
+function exportBuild(){
+ var snapshot=clone(data);
+ $('buildImportText').value=JSON.stringify(snapshot,null,2);
+ notify('현재 빌드를 JSON 형식으로 내보냈습니다. 복사 버튼으로 저장하거나 다른 기기에서 가져오세요.');
+}
+function savedBuilds(){try{return JSON.parse(localStorage.getItem(SAVED)||'{}');}catch(e){return {};}}
+function refreshSaved(){
+ var all=savedBuilds(),sel=$('savedBuildSelect'),current=sel.value;
+ sel.innerHTML='<option value="">저장된 빌드 선택</option>'+Object.keys(all).sort().map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join('');
+ if(all[current])sel.value=current;
+}
+function saveBuild(){
+ var title=(data.name||'새 빌드').trim();
+ if(!title){notify('대표 빌드명을 입력하세요.',true);return;}
+ var all=savedBuilds();all[title]=clone(data);
+ try{localStorage.setItem(SAVED,JSON.stringify(all));localStorage.setItem(STORE,JSON.stringify(data));refreshSaved();$('savedBuildSelect').value=title;notify('「'+title+'」 빌드를 이 브라우저에 저장했습니다.');}
+ catch(e){notify('저장 공간에 기록하지 못했습니다.',true);}
+}
+function deleteBuild(){
+ var title=$('savedBuildSelect').value;
+ if(!title){notify('삭제할 저장 빌드를 먼저 선택하세요.',true);return;}
+ var all=savedBuilds();delete all[title];localStorage.setItem(SAVED,JSON.stringify(all));refreshSaved();notify('「'+title+'」 저장 항목을 삭제했습니다.');
+}
+function bind(){
+ document.querySelectorAll('.main-tab').forEach(function(btn){btn.addEventListener('click',function(){
+  document.querySelectorAll('.main-tab').forEach(function(b){b.classList.toggle('active',b===btn);});
+  document.querySelectorAll('.page-view').forEach(function(p){p.hidden=p.id!==btn.dataset.page;p.classList.toggle('active',p.id===btn.dataset.page);});
+ });});
+ document.querySelectorAll('.build-template').forEach(function(b){b.addEventListener('click',function(){applyTemplate(b.dataset.template);});});
+ document.querySelectorAll('[data-field]').forEach(function(el){el.addEventListener('input',function(){data[el.dataset.field]=el.value;refreshReview();persistDraft();});});
+ document.querySelectorAll('[data-stat]').forEach(function(el){el.addEventListener('input',function(){data.stats=data.stats||{};data.stats[el.dataset.stat]=el.value;refreshReview();persistDraft();});});
+ $('skillEditor').addEventListener('input',function(e){var field=e.target.dataset.skillField,row=e.target.closest('[data-skill-index]');if(!field||!row)return;data.skills[Number(row.dataset.skillIndex)][field]=e.target.value;persistDraft();refreshReview();});
+ $('skillEditor').addEventListener('click',function(e){var b=e.target.closest('[data-remove-skill]');if(!b)return;data.skills.splice(Number(b.dataset.removeSkill),1);renderSkills();refreshReview();persistDraft();});
+ $('addSkillBtn').addEventListener('click',function(){data.skills.push({name:'',role:'',supports:'',usage:''});renderSkills();persistDraft();});
+ $('buildImportBtn').addEventListener('click',importText);
+ $('buildExportBtn').addEventListener('click',exportBuild);
+ $('buildCopyBtn').addEventListener('click',function(){var txt=JSON.stringify(data,null,2);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){notify('빌드 JSON을 클립보드에 복사했습니다.');}).catch(function(){exportBuild();notify('JSON을 입력칸에 표시했습니다. 직접 복사해 주세요.');});}else{exportBuild();notify('JSON을 입력칸에 표시했습니다. 직접 복사해 주세요.');}});
+ $('saveBuildBtn').addEventListener('click',saveBuild);
+ $('deleteBuildBtn').addEventListener('click',deleteBuild);
+ $('savedBuildSelect').addEventListener('change',function(){var all=savedBuilds(),v=this.value;if(!v||!all[v])return;data=clone(all[v]);selectedTemplate='custom';document.querySelectorAll('.build-template').forEach(function(b){b.classList.remove('selected');});populate();notify('「'+v+'」 빌드를 불러왔습니다.');});
+}
+function init(){
+ populate();refreshSaved();bind();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
