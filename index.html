@@ -315,6 +315,47 @@ footer a{color:#477c36}
 @media(max-width:760px){.build-layout{grid-template-columns:1fr}.build-template-row{grid-template-columns:1fr 1fr}.build-template:last-child{grid-column:1/-1}}
 @media(max-width:520px){.main-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.main-tab{padding:10px 7px}.build-template-row{grid-template-columns:1fr}.build-template:last-child{grid-column:auto}.build-toolbar{align-items:flex-start;flex-direction:column}.build-toolbar-actions{width:100%}.build-toolbar-actions select{flex:1;max-width:none}.build-card,.build-import-panel{padding:14px}.build-fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-fields{grid-template-columns:1fr}.skill-fields .wide{grid-column:auto}.section-note{max-width:120px;text-align:right}}
 
+
+/* Skill gem artwork and passive tree diagram */
+.skill-entry{padding:13px;border:1px solid #dce6d8;border-radius:11px;background:#f8fbf6}
+.skill-entry-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}
+.skill-entry-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.skill-entry-identity strong{display:block;color:#365934;font-size:11px;line-height:1.4}
+.skill-entry-identity small{display:block;margin-top:3px;color:#8a9788;font-size:9px}
+.gem-art{display:block;flex:0 0 auto;width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 3px #1e34221c)}
+.gem-art-large{width:48px;height:48px}
+.gem-fallback{display:inline-flex;flex:0 0 auto;width:34px;height:34px;align-items:center;justify-content:center;border:1px solid #b6c7ae;border-radius:9px;background:linear-gradient(145deg,#e5efdf,#b9d2ac);color:#5c8151;font-size:19px;text-shadow:0 1px #fff}
+.skill-entry-identity .gem-fallback{width:48px;height:48px;font-size:23px}
+.gem-art[hidden]+.gem-fallback{display:inline-flex}
+.support-preview{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 2px}
+.support-gem-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 7px;border:1px solid #e0e8dc;border-radius:8px;background:#fff;color:#566654;font-size:9px;line-height:1.3}
+.support-gem-chip .gem-art{width:25px;height:25px}
+.support-gem-chip .gem-fallback{width:25px;height:25px;border-radius:6px;font-size:14px}
+.support-gem-chip span:last-child{overflow-wrap:anywhere}
+.support-preview-empty{margin:8px 0 0;color:#8a9788;font-size:9px}
+.skill-usage-label{margin-top:8px}
+.passive-visual-panel{margin-top:15px;padding:12px;border:1px solid #dbe6d7;border-radius:11px;background:linear-gradient(180deg,#fbfdf9,#f1f7ed)}
+.passive-visual-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.passive-visual-head strong{display:block;margin-top:4px;color:#405d3a;font-size:11px}
+.tree-link-btn,.tree-reference-links a{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #cbdcc4;border-radius:7px;background:#fff;color:#527b44;font-size:9px;font-weight:800;text-decoration:none;white-space:nowrap}
+.passive-svg-scroll{width:100%;overflow-x:auto;border-radius:8px;background:radial-gradient(circle at 50% 40%,#f4f9f1,#edf4e9)}
+.passive-tree-svg{display:block;width:100%;min-width:680px;height:auto}
+.passive-tree-svg .node-start{fill:#d9e9d1;stroke:#63934f;stroke-width:3}
+.passive-tree-svg .node-core{fill:url(#treeCore);stroke:#70a75b;stroke-width:2.5}
+.passive-tree-svg .node-cold{fill:url(#treeCold);stroke:#7eafd2;stroke-width:2.5}
+.passive-tree-svg .node-def{fill:url(#treeDef);stroke:#ad91d0;stroke-width:2.5}
+.passive-tree-svg .tree-nodes text{font-size:10px;fill:#355037;font-weight:700;pointer-events:none}
+.passive-tree-svg .tree-nodes .node-caption{font-size:9px;fill:#758571;font-weight:500}
+.passive-tree-svg .tree-annotations text{font-size:11px;fill:#7c8e78;font-weight:700}
+.passive-tree-svg .tree-annotations .def-text{fill:#9178af}
+.tree-legend{display:flex;flex-wrap:wrap;gap:13px;margin:9px 0 5px;color:#71816e;font-size:9px}
+.tree-legend span{display:inline-flex;align-items:center;gap:5px}
+.tree-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.legend-core{background:#8dbb77}.legend-cold{background:#93c7e6}.legend-def{background:#c2a9e2}
+.tree-disclaimer{margin:8px 0;color:#879284;font-size:9px;line-height:1.65}
+.tree-reference-links{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:520px){.passive-visual-panel{padding:9px}.passive-visual-head{align-items:flex-start;flex-direction:column}.passive-tree-svg{min-width:640px}.tree-link-btn{align-self:flex-start}.support-gem-chip{font-size:8px}.skill-entry-identity strong{max-width:210px}}
+
 </style>
 </head>
 <body>
@@ -446,6 +487,60 @@ footer a{color:#477c36}
           <label class="build-label">핵심 패시브 노드<textarea id="bf-passives" data-field="passives" rows="4" placeholder="핵심 노드를 줄마다 입력"></textarea></label>
           <label class="build-label">패시브 투자 순서<textarea id="bf-passiveOrder" data-field="passiveOrder" rows="5" placeholder="레벨 구간별 투자 우선순위"></textarea></label>
           <label class="build-label">전직 패시브 순서<textarea id="bf-ascendancyOrder" data-field="ascendancyOrder" rows="4" placeholder="전직 노드와 선택 이유"></textarea></label>
+          <div class="passive-visual-panel">
+            <div class="passive-visual-head">
+              <div><span class="section-kicker">PASSIVE TREE VISUAL</span><strong>차율라 아이스 샷 · 패시브 투자 흐름</strong></div>
+              <a class="tree-link-btn" href="https://exilesbase.com/poe2/build/chayula-ice-shot-non-crit-DfKhOHM827" target="_blank" rel="noopener noreferrer">실제 트리 보기 ↗</a>
+            </div>
+            <div class="passive-svg-scroll">
+              <svg class="passive-tree-svg" viewBox="0 0 900 470" role="img" aria-label="차율라 아이스 샷 패시브 투자 흐름 개념도">
+                <defs>
+                  <linearGradient id="treeCore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f0ca"/><stop offset="1" stop-color="#8bbd70"/></linearGradient>
+                  <linearGradient id="treeCold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f3ff"/><stop offset="1" stop-color="#8cc8ec"/></linearGradient>
+                  <linearGradient id="treeDef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e7ff"/><stop offset="1" stop-color="#c3a5e9"/></linearGradient>
+                </defs>
+                <g class="tree-lines" fill="none" stroke-linecap="round" stroke-width="4">
+                  <path d="M70 222 L190 222 L310 222 L430 222 L550 222 L670 222 L790 150" stroke="#83b66c"/>
+                  <path d="M310 222 L310 100 L430 100 L550 100" stroke="#8bbd70"/>
+                  <path d="M550 222 L670 320 L790 320" stroke="#83b66c"/>
+                  <path d="M190 222 L190 350 L310 350 L430 350 L550 350 L670 350" stroke="#b29ad3"/>
+                </g>
+                <g class="tree-nodes">
+                  <g transform="translate(70 222)"><circle r="28" class="node-start"/><text y="5" text-anchor="middle">시작</text><text y="48" text-anchor="middle" class="node-caption">몽크</text></g>
+                  <g transform="translate(190 222)"><circle r="25" class="node-core"/><text y="5" text-anchor="middle">흐르는</text><text y="18" text-anchor="middle">물처럼</text></g>
+                  <g transform="translate(310 222)"><circle r="25" class="node-core"/><text y="5" text-anchor="middle">흐름의</text><text y="18" text-anchor="middle">경지</text></g>
+                  <g transform="translate(430 222)"><circle r="25" class="node-core"/><text y="5" text-anchor="middle">마음</text><text y="18" text-anchor="middle">챙김</text></g>
+                  <g transform="translate(550 222)"><circle r="25" class="node-core"/><text y="5" text-anchor="middle">살육의</text><text y="18" text-anchor="middle">본능</text></g>
+                  <g transform="translate(670 222)"><circle r="25" class="node-core"/><text y="5" text-anchor="middle">깃털</text><text y="18" text-anchor="middle">장식</text></g>
+                  <g transform="translate(790 150)"><circle r="24" class="node-cold"/><text y="5" text-anchor="middle">깊은</text><text y="18" text-anchor="middle">동결</text></g>
+                  <g transform="translate(310 100)"><circle r="24" class="node-cold"/><text y="5" text-anchor="middle">산의</text><text y="18" text-anchor="middle">정수</text></g>
+                  <g transform="translate(430 100)"><circle r="24" class="node-core"/><text y="5" text-anchor="middle">안개처럼</text><text y="18" text-anchor="middle">걷기</text></g>
+                  <g transform="translate(550 100)"><circle r="24" class="node-cold"/><text y="5" text-anchor="middle">원소</text><text y="18" text-anchor="middle">조율</text></g>
+                  <g transform="translate(670 320)"><circle r="23" class="node-cold"/><text y="5" text-anchor="middle">빠른</text><text y="18" text-anchor="middle">손가락</text></g>
+                  <g transform="translate(790 320)"><circle r="23" class="node-cold"/><text y="5" text-anchor="middle">열 겹</text><text y="18" text-anchor="middle">공격</text></g>
+                  <g transform="translate(190 350)"><circle r="22" class="node-def"/><text y="5" text-anchor="middle">회피</text></g>
+                  <g transform="translate(310 350)"><circle r="22" class="node-def"/><text y="5" text-anchor="middle">반짝임</text></g>
+                  <g transform="translate(430 350)"><circle r="22" class="node-def"/><text y="5" text-anchor="middle">분광</text></g>
+                  <g transform="translate(550 350)"><circle r="22" class="node-def"/><text y="5" text-anchor="middle">은신</text></g>
+                  <g transform="translate(670 350)"><circle r="22" class="node-def"/><text y="5" text-anchor="middle">방어</text></g>
+                </g>
+                <g class="tree-annotations">
+                  <text x="70" y="420">수도사 시작 구역</text>
+                  <text x="335" y="48">냉기 · 회피 보조 경로</text>
+                  <text x="620" y="405">활 공격 · 빙결 확장</text>
+                  <text x="315" y="395" class="def-text">생존 보강 경로</text>
+                </g>
+              </svg>
+            </div>
+            <div class="tree-legend">
+              <span><i class="legend-core"></i>주요 진행</span><span><i class="legend-cold"></i>냉기·활 피해</span><span><i class="legend-def"></i>생존 보강</span>
+            </div>
+            <p class="tree-disclaimer">이 그림은 노드 선택 우선순위를 보여주는 안내용 개념도이며, 게임 내 패시브 트리의 실제 좌표·연결 배치를 그대로 복제한 이미지는 아닙니다. 정확한 포인트 배분과 노드 위치는 실제 트리 자료에서 확인하세요.</p>
+            <div class="tree-reference-links">
+              <a href="https://ninthskygames.com/en/poe2/guides/ice-shot-acolyte-of-chayula" target="_blank" rel="noopener noreferrer">차율라 아이스 샷 가이드 ↗</a>
+              <a href="https://ninthskygames.com/en/poe2/passive-tree" target="_blank" rel="noopener noreferrer">패시브 트리 플래너 ↗</a>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -811,15 +906,71 @@ function populate(){
  Object.keys(data.stats||{}).forEach(function(k){var el=document.querySelector('[data-stat="'+k+'"]');if(el)el.value=data.stats[k]==null?'':data.stats[k];});
  renderSkills();refreshReview();persistDraft();
 }
+var SKILL_GEM_IMAGES={
+ '아이스샷':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangericeshot.webp',
+ 'iceshot':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangericeshot.webp',
+ '저격':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangersnipeshotarrow.webp',
+ 'snipe':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangersnipeshotarrow.webp',
+ '빙결표식':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/freezingmarkskill.webp',
+ 'freezingmark':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/freezingmarkskill.webp',
+ '연발사격':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerbarrageskill.webp',
+ 'barrage':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangerbarrageskill.webp',
+ '얼음의전령':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/heraldoficeskill.webp',
+ 'heraldofice':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/heraldoficeskill.webp',
+ '회오리사격':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangertornadoshotskill.webp',
+ 'tornadoshot':'https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rangertornadoshotskill.webp'
+};
+var SUPPORT_GEM_IMAGES={
+ '원소무기보조ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp',
+ '원소병기ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp',
+ 'elementalarmamentii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp',
+ '신속한공격ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.webp',
+ '빠른공격ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.webp',
+ 'rapidattacksii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.webp',
+ '갈래':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ForkSupportGem.webp',
+ 'fork':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ForkSupportGem.webp',
+ '앙심':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.webp',
+ '혹독':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.webp',
+ 'embitter':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/EmbitterSupportGem.webp',
+ '기회의창ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WindowOfOpportunitySupportGem.webp',
+ 'windowofopportunityii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/WindowOfOpportunitySupportGem.webp',
+ '집중된범위':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ConcentratedEffectSupportGem.webp',
+ 'concentratedarea':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/ConcentratedEffectSupportGem.webp',
+ '긴사거리ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FarCombatSupportGem.webp',
+ 'longshotii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FarCombatSupportGem.webp',
+ '장거리ii':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/FarCombatSupportGem.webp',
+ '냉기물기i':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/IceBiteSupportGem.webp',
+ 'icebite':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/IceBiteSupportGem.webp',
+ '냉기조율':'https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/NewSupport/AddedColdDamageSupportGem.webp'
+};
+function normalizeGemName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');}
+function gemIconUrl(name,isSupport){
+ var key=normalizeGemName(name),map=isSupport?SUPPORT_GEM_IMAGES:SKILL_GEM_IMAGES;
+ return map[key]||'';
+}
+function gemImageMarkup(name,isSupport,large){
+ var url=gemIconUrl(name,isSupport),cls=large?'gem-art gem-art-large':'gem-art';
+ return url?'<img class="'+cls+'" src="'+url+'" alt="'+esc(name)+' 아이콘" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="gem-fallback" hidden>✦</span>':'<span class="gem-fallback" aria-label="'+esc(name)+' 아이콘 자료 없음">✦</span>';
+}
+function renderSupportPreview(supportText){
+ var names=String(supportText||'').split(/[,，、\n]/).map(function(s){return s.trim();}).filter(Boolean);
+ if(!names.length)return '<div class="support-preview-empty">보조젬을 입력하면 이미지가 여기에 표시됩니다.</div>';
+ return '<div class="support-preview">'+names.map(function(name){
+  return '<span class="support-gem-chip">'+gemImageMarkup(name,true,false)+'<span>'+esc(name)+'</span></span>';
+ }).join('')+'</div>';
+}
 function renderSkills(){
  var box=$('skillEditor');
  box.innerHTML=(data.skills||[]).map(function(skill,i){
-  return '<div class="skill-entry" data-skill-index="'+i+'"><div class="skill-entry-head"><strong>스킬 '+(i+1)+'</strong><button type="button" class="remove-skill" data-remove-skill="'+i+'">삭제</button></div><div class="skill-fields">'+
+  return '<div class="skill-entry" data-skill-index="'+i+'">'+
+   '<div class="skill-entry-head"><div class="skill-entry-identity">'+gemImageMarkup(skill.name,false,true)+'<div><strong>스킬 '+(i+1)+' · '+esc(skill.name||'이름 미입력')+'</strong><small>게임 내 스킬젬 아이콘</small></div></div><button type="button" class="remove-skill" data-remove-skill="'+i+'">삭제</button></div>'+
+   '<div class="skill-fields">'+
    '<label>스킬젬<input data-skill-field="name" value="'+esc(skill.name)+'" placeholder="스킬젬 이름"></label>'+
    '<label>역할<input data-skill-field="role" value="'+esc(skill.role)+'" placeholder="주력 / 보조 / 이동"></label>'+
    '<label class="wide">연결 보조젬<input data-skill-field="supports" value="'+esc(skill.supports)+'" placeholder="보조젬을 쉼표로 구분"></label>'+
-   '<label class="wide">사용 상황<input data-skill-field="usage" value="'+esc(skill.usage)+'" placeholder="언제 어떻게 사용하는지"></label>'+
-  '</div></div>';
+   '</div>'+renderSupportPreview(skill.supports)+
+   '<label class="build-label skill-usage-label">사용 상황<input data-skill-field="usage" value="'+esc(skill.usage)+'" placeholder="언제 어떻게 사용하는지"></label>'+
+  '</div>';
  }).join('')||'<p class="help-text">아직 등록된 스킬이 없습니다. 스킬 추가를 눌러 등록하세요.</p>';
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
