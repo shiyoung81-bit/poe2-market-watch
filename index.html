@@ -547,7 +547,7 @@ function cleanGameMarkup(text){
 }
 var propertyLabels={
  'Armour':'방어도','Evasion':'회피','Evasion Rating':'회피','Energy Shield':'에너지 보호막','Runic Ward':'룬 수호',
- 'Fire Damage':'화염 피해','Cold Damage':'냉기 피해','Lightning Damage':'번개 피해','Chaos Damage':'카오스 피해',
+ 'Fire Damage':'화염 피해','Cold Damage':'냉기 피해','Lightning Damage':'번개 피해','카오스 피해':'카오스 피해',
  'Critical Hit Chance':'치명타 확률','Critical Chance':'치명타 확률','Block chance':'막기 확률',
  'Attacks per Second':'초당 공격 횟수','Physical Damage':'물리 피해','Accuracy Rating':'정확도',
  'Spirit':'정신력','Life':'생명력','Mana':'마나','Ward':'룬 수호',
@@ -780,10 +780,10 @@ var starter={
  budget:'저예산 시작 · 장비 업그레이드형',
  goal:'맵핑 + 보스',
  source:'https://mobalytics.gg/poe-2/builds/resurrect-chayula-ice-shot',
- mechanic:'아이스 샷으로 냉기 피해와 빙결을 쌓고, 적이 얼어붙은 순간 저격을 정확한 타이밍에 발사해 빙결을 소모하며 큰 폭발 피해를 줍니다. 차율라의 꿈(Into the Breach)으로 생성되는 차율라의 불꽃을 회수하고, 꿈결몽환(Lucid Dreaming)의 힘 선택으로 보라색 불꽃을 만들어 추가 카오스 피해 중첩을 얻습니다. 앙심(Embitter) 보조로 추가 피해를 냉기 쪽으로 전환해 빙결 시너지에 연결합니다. 불꽃은 계속 주워야 하므로 이동과 공격을 함께 운영해야 합니다.',
+ mechanic:'아이스 샷으로 냉기 피해와 빙결을 쌓고, 적이 얼어붙은 순간 저격을 정확한 타이밍에 발사해 빙결을 소모하며 큰 폭발 피해를 줍니다. 차율라의 꿈(차원 침범)으로 생성되는 차율라의 불꽃을 회수하고, 꿈결몽환(Lucid Dreaming)의 힘 선택으로 보라색 불꽃을 만들어 추가 카오스 피해 중첩을 얻습니다. 앙심(Embitter) 보조로 추가 피해를 냉기 쪽으로 전환해 빙결 시너지에 연결합니다. 불꽃은 계속 주워야 하므로 이동과 공격을 함께 운영해야 합니다.',
  rotation:'맵핑: ① 이동하면서 아이스 샷으로 몬스터 무리를 정리합니다. ② 빙결된 적이 산산조각 나면 얼음의 전령 효과로 주변 정리를 이어갑니다. ③ 차율라의 불꽃을 무리하지 않는 선에서 회수해 추가 피해 중첩을 유지합니다.\n보스: ① 보스 등장 전 서리 폭탄과 회오리 사격을 준비합니다. ② 빙결 표식을 적용하고 아이스 샷으로 빙결을 쌓습니다. ③ 보스가 얼어붙으면 연발 사격을 사용한 뒤 저격을 완벽한 타이밍에 발사합니다. ④ 빙결이 풀리면 안전하게 거리를 벌려 다시 빙결을 쌓습니다.',
  boss:'저격은 빙결된 대상에게 적중하도록 타이밍을 맞추는 것이 핵심입니다. 보스 공격을 피하려고 이동해야 할 때는 불꽃 회수나 차징을 포기하고 생존을 우선하세요. 빙결이 걸리지 않은 상태에서 저격을 낭비하지 마세요.',
- passives:'흐르는 물처럼 (Flow Like Water)\n흐름의 경지 (Flow State)\n마음챙김 (Mindful Awareness)\n안개처럼 걷기 (Step Like Mist)\n산의 정수 (Essence of the Mountain)\n관통하는 얼음 (Piercing Ice)\n깊은 동결 (Deep Freeze)\n원소 조율 (Harness the Elements)\n깃털 장식 (Feathered Fletching)\n빠른 손가락 (Quick Fingers)',
+ passives:'흐르는 물처럼 (흐르는 물처럼)\n흐름의 경지 (흐름의 경지)\n마음챙김 (마음챙김)\n안개처럼 걷기 (안개처럼 걷기)\n산의 정수 (Essence of the Mountain)\n관통하는 얼음 (Piercing Ice)\n깊은 동결 (Deep Freeze)\n원소 조율 (Harness the Elements)\n깃털 장식 (Feathered Fletching)\n빠른 손가락 (Quick Fingers)',
  passiveOrder:'초반: 민첩·지능 요구치를 먼저 맞추고 이동/행동 속도와 기본 생존 노드를 확보합니다.\n중반: 흐르는 물처럼, 흐름의 경지, 마음챙김, 안개처럼 걷기, 산의 정수 등 수도사 시작 구역의 효율 노드를 연결합니다.\n후반: 냉기 관통과 빙결 효과(관통하는 얼음, 깊은 동결), 투사체/활 피해(깃털 장식, 빠른 손가락)를 확보합니다.\n마무리: 장비가 갖춰진 뒤 생존 노드와 에너지 보호막 관련 노드를 보강합니다. 실제 패시브 경로는 현재 레벨과 장비에 맞춰 조정하세요.',
  ascendancyOrder:'1. 깨어나는 꿈: 차율라의 불꽃을 만드는 차원 침범을 활성화합니다.\n2. 몽환: 힘 선택으로 불꽃을 보라색으로 바꿔 추가 피해 중첩을 노립니다.\n3. 차율라의 선물: 카오스 저항과 최대 카오스 저항을 보강합니다.\n4. 마지막 선택: 피해를 더 원하면 꿈꾸는 자의 전령, 생존을 원하면 수호자 계열 선택지를 검토합니다.',
  gear:'무기: 현재 예산에서 가능한 가장 높은 물리 피해의 활을 우선합니다. 이후 추가 냉기 피해, 투사체 스킬 레벨, 공격 속도를 봅니다.\n화살통: 활 공격 피해, 공격 속도, 투사체 관련 옵션을 우선합니다.\n방어구: 생명력/에너지 보호막/회피 기반을 맞추고 이동 속도 신발을 우선 확보합니다.\n장신구: 민첩·지능 요구치, 원소 저항, 공격 시 물리/냉기 추가 피해를 보충합니다.\n고유 장비는 필수로 고정하지 말고, 저예산 단계에서는 희귀 장비로 저항과 능력치를 먼저 완성합니다.',
@@ -875,20 +875,20 @@ function applyTemplate(which){
   data.source='https://poexile.com/builds/elemental-weakness-acolyte-of-chayula-inedevka/';
   data.mechanic='원소 약화를 주력으로 시전해 저주 지대를 만들고, 임박한 파멸이 저주가 끝나거나 밀려날 때 카오스 폭발을 일으킵니다. 주문 연쇄가 한 번의 시전으로 여러 저주 지대를 깔아 폭발을 이어가며, 65레벨부터 도이드리의 파멸 혈통 보조가 저주 지대마다 마녀 두꺼비를 생성해 남은 적을 추적·폭발시킵니다. 이 빌드는 직접 공격 주문을 난사하는 방식이 아니라 저주 지대와 두꺼비를 활용하는 원버튼 중심 빌드입니다.';
   data.rotation='맵핑: 원소 약화를 몬스터 무리에 시전합니다. 주문 연쇄가 여러 저주 지대를 깔고, 임박한 파멸 폭발과 마녀 두꺼비가 남은 적을 처리합니다. 캐릭터는 계속 이동하며 생존과 다음 무리 진입에 집중합니다.\n보스: 원소 약화를 보스에게 유지하며 저주 지대가 겹치도록 시전합니다. 보스 패턴을 피하면서 폭발과 두꺼비가 피해를 누적하도록 운영합니다. 두꺼비 생성 속도는 시전 속도와 동일하게 증가하지 않는다고 가이드가 설명하므로, 시전 속도만 과투자하지 않습니다.';
-  data.boss='원소 약화 레벨이 저주 폭발과 두꺼비 피해의 핵심 배율 요소입니다. 가이드 제작자는 저주 레벨 30을 본격적인 시작 기준으로 제시합니다. 저주 레벨을 올리는 장비를 우선하고, 원소 저항을 먼저 상한에 맞춘 뒤 에너지 보호막과 카오스 저항을 보강합니다. 이벤트 호라이즌 경로를 사용하는 동안 생명력/에너지 보호막 비용이 발생할 수 있으므로 Essence Drain을 함께 쓰는 구간에서는 자원 소모를 점검합니다.';
-  data.passives='1. Step Like Mist\n2. Mindful Awareness\n3. Flow Like Water\n4. Flow State\n5. Lingering Horror\n6. Melding\n7. Insightfulness\n8. Dampening Shield\n9. Pure Energy\n10. Zone of Control\n11. Conservative Casting\n12. Dynamism\n13. Event Horizon\n14. Spaghettification\n15. Efficient Casting\n16. Invocated Efficiency\n17. Pure Chaos\n18. Wither Away\n19. Withering Disintegration (핵심 키스톤)\n20. Empowering Remnants\n21. Patient Barrier\n22. Remnant Attraction\n23. Roil';
-  data.passiveOrder='원본 1.0 공개 트리 기준, 총 110포인트로 소개된 순서입니다.\n레벨 6: Step Like Mist\n레벨 8: Mindful Awareness\n레벨 10: Flow Like Water → Flow State\n레벨 18: Lingering Horror\n레벨 21: Melding\n레벨 30: Insightfulness\n레벨 33: Dampening Shield\n레벨 34: Pure Energy\n레벨 37: Zone of Control\n레벨 42: Conservative Casting\n레벨 44: Dynamism\n레벨 45: Event Horizon\n레벨 47: Spaghettification\n레벨 49: Efficient Casting\n레벨 55: Invocated Efficiency\n레벨 60: Pure Chaos\n레벨 63: Wither Away\n레벨 65: Withering Disintegration (Essence Drain의 지속 피해를 종료하므로, Essence Drain을 중단할 때 선택)\n레벨 68: Empowering Remnants\n레벨 71: Patient Barrier\n레벨 76: Remnant Attraction\n레벨 84: Roil\n주의: 이 경로는 PoE2 1.0 공개 트리 자료입니다. 현재 게임 패치에서 노드 위치·효과가 바뀌었는지 게임 내 패시브 플래너에서 확인하세요. 레벨 65 전환 시 Withering Disintegration을 찍기 전 Essence Drain을 더 이상 주력으로 쓰지 않는지 확인합니다.';
-  data.ascendancyOrder='2막 첫 번째 시련: Skill Speed 선택 후 Waking Dream.\n3막 시련: Chaos Damage 선택 후 Threads of Chaos와 Weaving Cold를 검토합니다. 이후 Mana Remnants가 Withering Presence를 대체할 수 있습니다.\n4막 시련: Chaos Resistance 선택 후 Chayula’s Gift.\n세부 전직 선택은 실제 진행 단계와 현재 패치의 선택지 이름을 게임 내에서 확인하세요.';
-  data.gear='핵심 전환 장비: Doedre’s Undoing 혈통 보조(레벨 65부터 사용 가능), Windscream. 원소 약화 스킬 레벨을 크게 올리는 장비가 최우선입니다.\n무기/보조장비: 주문 스킬 레벨, 주문 피해, 마나·에너지 보호막 관련 옵션을 예산에 맞춰 확보합니다.\n방어구: 에너지 보호막 기반을 우선하고, 몸통 방어구·반지·허리띠로 화염/냉기/번개 저항을 상한에 맞춥니다.\n장신구: 원소 약화 레벨을 올리는 옵션, 저항, 에너지 보호막 및 필요한 능력치를 우선합니다.\n정확한 고유 장비 목록과 가격은 패치 및 거래소 시세에 따라 달라지므로 확정 가격으로 취급하지 않습니다.';
-  data.defence='CI(카오스 면역) 기반 변형이 소개되어 있습니다. 에너지 보호막을 주요 방어층으로 삼고, 원소 저항을 먼저 상한에 맞춘 다음 카오스 저항/전직 선택과 에너지 보호막 수치를 점검합니다. Cursecarver 계열 장비를 사용하는 경우 처치 시 생명력 비용이 발생할 수 있어 생명력 처치 회복 옵션을 함께 검토합니다. 실제 방어 구성은 선택한 장비 변형에 맞춰 확인하세요.';
+  data.boss='원소 약화 레벨이 저주 폭발과 두꺼비 피해의 핵심 배율 요소입니다. 가이드 제작자는 저주 젬 레벨 30을 본격적인 시작 기준으로 제시합니다. 저주 레벨을 올리는 장비를 우선하고, 원소 저항을 먼저 상한에 맞춘 뒤 에너지 보호막과 카오스 저항을 보강합니다. 사건의 지평선 경로를 사용하는 동안 생명력/에너지 보호막 비용이 발생할 수 있으므로 정수 흡수을 함께 쓰는 구간에서는 자원 소모를 점검합니다.';
+  data.passives='1. 안개처럼 걷기\n2. 마음챙김\n3. 흐르는 물처럼\n4. 흐름의 경지\n5. 남아 있는 공포\n6. 융합\n7. 통찰력\n8. 완화의 보호막\n9. 순수한 에너지\n10. 통제 구역\n11. 신중한 시전\n12. 역동성\n13. 사건의 지평선\n14. 국수화\n15. 효율적인 시전\n16. 주문 효율\n17. 순수한 카오스\n18. 쇠퇴\n19. 쇠약 분해 (핵심 키스톤)\n20. 강화하는 잔재\n21. 인내의 방벽\n22. 잔재 끌어당김\n23. 소용돌이';
+  data.passiveOrder='원본 1.0 공개 트리 기준, 총 110포인트로 소개된 순서입니다.\n레벨 6: 안개처럼 걷기\n레벨 8: 마음챙김\n레벨 10: 흐르는 물처럼 → 흐름의 경지\n레벨 18: 남아 있는 공포\n레벨 21: 융합\n레벨 30: 통찰력\n레벨 33: 완화의 보호막\n레벨 34: 순수한 에너지\n레벨 37: 통제 구역\n레벨 42: 신중한 시전\n레벨 44: 역동성\n레벨 45: 사건의 지평선\n레벨 47: 국수화\n레벨 49: 효율적인 시전\n레벨 55: 주문 효율\n레벨 60: 순수한 카오스\n레벨 63: 쇠퇴\n레벨 65: 쇠약 분해 (정수 흡수의 지속 피해를 종료하므로, 정수 흡수을 중단할 때 선택)\n레벨 68: 강화하는 잔재\n레벨 71: 인내의 방벽\n레벨 76: 잔재 끌어당김\n레벨 84: 소용돌이\n주의: 이 경로는 PoE2 1.0 공개 트리 자료입니다. 현재 게임 패치에서 노드 위치·효과가 바뀌었는지 게임 내 패시브 플래너에서 확인하세요. 레벨 65 전환 시 쇠약 분해을 찍기 전 정수 흡수을 더 이상 주력으로 쓰지 않는지 확인합니다.';
+  data.ascendancyOrder='2막 첫 번째 시련: 스킬 속도 선택 후 깨어나는 꿈.\n3막 시련: 카오스 피해 선택 후 카오스의 실와 냉기의 직조를 검토합니다. 이후 마나 잔재가 쇠약의 기운를 대체할 수 있습니다.\n4막 시련: 카오스 저항 선택 후 차율라의 선물.\n세부 전직 선택은 실제 진행 단계와 현재 패치의 선택지 이름을 게임 내에서 확인하세요.';
+  data.gear='핵심 전환 장비: 도이드리의 파멸 혈통 보조(레벨 65부터 사용 가능), 바람의 비명. 원소 약화 스킬 레벨을 크게 올리는 장비가 최우선입니다.\n무기/보조장비: 주문 스킬 레벨, 주문 피해, 마나·에너지 보호막 관련 옵션을 예산에 맞춰 확보합니다.\n방어구: 에너지 보호막 기반을 우선하고, 몸통 방어구·반지·허리띠로 화염/냉기/번개 저항을 상한에 맞춥니다.\n장신구: 원소 약화 레벨을 올리는 옵션, 저항, 에너지 보호막 및 필요한 능력치를 우선합니다.\n정확한 고유 장비 목록과 가격은 패치 및 거래소 시세에 따라 달라지므로 확정 가격으로 취급하지 않습니다.';
+  data.defence='카오스 면역 기반 변형이 소개되어 있습니다. 에너지 보호막을 주요 방어층으로 삼고, 원소 저항을 먼저 상한에 맞춘 다음 카오스 저항/전직 선택과 에너지 보호막 수치를 점검합니다. 저주 조각가 계열 장비를 사용하는 경우 처치 시 생명력 비용이 발생할 수 있어 생명력 처치 회복 옵션을 함께 검토합니다. 실제 방어 구성은 선택한 장비 변형에 맞춰 확인하세요.';
   data.skills=[
-   {name:'원소 약화',role:'주력 저주 · 맵핑/보스 피해 전달',supports:'Doedre’s Undoing(65레벨 이후), Imminent Doom, Spell Cascade',usage:'저주 지대를 펼쳐 폭발과 마녀 두꺼비를 유도. 가이드 기준 저주 레벨 30을 주요 목표로 제시'},
-   {name:'원소 약화(65레벨 이전)',role:'주력 저주 · 전환 전 단계',supports:'Imminent Doom, Cursed Ground, Spell Cascade, Efficiency II',usage:'Doedre’s Undoing을 구하기 전에는 Cursed Ground로 동일한 폭발 메커니즘을 운용'},
-   {name:'Essence Drain',role:'초반 육성 및 전환 전 지속 피해',supports:'Swift Affliction II, Acrimony, Zenith I',usage:'초반 레벨링용. Withering Disintegration 키스톤을 찍으면 지속 피해가 종료되므로 전환 시 중단'},
-   {name:'Blasphemy',role:'상시 보조 저주',supports:'Temporal Chains 연계',usage:'가이드의 레벨 45 단계에서 상시 운용하는 보조 저주'},
-   {name:'Temporal Chains',role:'자동 발동 보조 저주',supports:'Blasphemy와 연계',usage:'보조 저주로 적의 행동을 늦춤'},
-   {name:'Into the Breach',role:'차율라 전직 상시 효과',supports:'별도 연결 없음',usage:'차율라의 전직 메커니즘 유지'},
-   {name:'Withering Presence',role:'초반 상시 보조',supports:'별도 연결 없음',usage:'후반에는 진행 단계에 따라 Mana Remnants로 교체 가능'}
+   {name:'원소 약화',role:'주력 저주 · 맵핑/보스 피해 전달',supports:'도이드리의 파멸(65레벨 이후), 임박한 파멸, 주문 연쇄',usage:'저주 지대를 펼쳐 폭발과 마녀 두꺼비를 유도. 가이드 기준 저주 젬 레벨 30을 주요 목표로 제시'},
+   {name:'원소 약화(65레벨 이전)',role:'주력 저주 · 전환 전 단계',supports:'임박한 파멸, 저주받은 지대, 주문 연쇄, 효율 II',usage:'도이드리의 파멸을 구하기 전에는 저주받은 지대로 동일한 폭발 메커니즘을 운용'},
+   {name:'정수 흡수',role:'초반 육성 및 전환 전 지속 피해',supports:'급속한 고통 II, 원한, 정점 I',usage:'초반 레벨링용. 쇠약 분해 키스톤을 찍으면 지속 피해가 종료되므로 전환 시 중단'},
+   {name:'신성모독',role:'상시 보조 저주',supports:'시간의 사슬 연계',usage:'가이드의 레벨 45 단계에서 상시 운용하는 보조 저주'},
+   {name:'시간의 사슬',role:'자동 발동 보조 저주',supports:'신성모독와 연계',usage:'보조 저주로 적의 행동을 늦춤'},
+   {name:'차원 침범',role:'차율라 전직 상시 효과',supports:'별도 연결 없음',usage:'차율라의 전직 메커니즘 유지'},
+   {name:'쇠약의 기운',role:'초반 상시 보조',supports:'별도 연결 없음',usage:'후반에는 진행 단계에 따라 마나 잔재로 교체 가능'}
   ];
  }else{
   data=clone(starter);
