@@ -253,19 +253,19 @@ var statusLabels={
 function fallbackKorean(text){
  var s=text;
  var m;
- if((m=/^Level:\\s*(.+)$/i.exec(s)))return '요구 레벨 '+m[1];
- if((m=/^Str:\\s*(.+)$/i.exec(s)))return '힘 '+m[1];
- if((m=/^Dex:\\s*(.+)$/i.exec(s)))return '민첩 '+m[1];
- if((m=/^Int:\\s*(.+)$/i.exec(s)))return '지능 '+m[1];
- if((m=/^Has\\s+(.+?)\\s+Charm\\s+Slots?$/i.exec(s)))return '호신부 슬롯 '+m[1]+'개 보유';
- if((m=/^Has\\s+(\\d+)\\s+Sockets?$/i.exec(s)))return '홈 '+m[1]+'개 보유';
+ if((m=/^Level:\s*(.+)$/i.exec(s)))return '요구 레벨 '+m[1];
+ if((m=/^Str:\s*(.+)$/i.exec(s)))return '힘 '+m[1];
+ if((m=/^Dex:\s*(.+)$/i.exec(s)))return '민첩 '+m[1];
+ if((m=/^Int:\s*(.+)$/i.exec(s)))return '지능 '+m[1];
+ if((m=/^Has\s+(.+?)\s+Charm\s+Slots?$/i.exec(s)))return '호신부 슬롯 '+m[1]+'개 보유';
+ if((m=/^Has\s+(\d+)\s+Sockets?$/i.exec(s)))return '홈 '+m[1]+'개 보유';
  if((m=/^Grants Immunity to (.+)$/i.exec(s)))return (statusLabels[m[1]]||propertyLabels[m[1]]||m[1])+' 면역 부여';
  if((m=/^Cannot be Stunned$/i.exec(s)))return '기절 면역';
- if((m=/^Level\\s+(\\([^)]*\\)|\\d+)\\s+(.+)$/i.exec(s))){
+ if((m=/^Level\s+(\([^)]*\)|\d+)\s+(.+)$/i.exec(s))){
   var skill=(translations&&translations.names&&translations.names[m[2]])||m[2];
   return '스킬 레벨 '+m[1]+' · '+skill;
  }
- if((m=/^([^:]+):\\s*(.*)$/.exec(s))){
+ if((m=/^([^:]+):\s*(.*)$/.exec(s))){
   var label=propertyLabels[m[1]]||m[1];
   return label+': '+m[2];
  }
