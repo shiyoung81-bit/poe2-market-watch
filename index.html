@@ -113,6 +113,7 @@ h1{font-size:32px;line-height:1.3;letter-spacing:-1.2px}
 .category-tag{font-size:10px;margin-top:5px;color:#b8cdab}
 .price-row{margin-top:12px;padding-top:10px;border-top:1px solid #2c3b2e}
 .price{font-size:21px}
+.currency-unit{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #5d7448;border-radius:7px;background:#263522;color:#c9f49a;font-size:11px;font-weight:800;white-space:nowrap}.price-label{display:block;margin-top:4px}
 .price-label{font-size:10px}
 .item-meta{font-size:10px;margin-top:4px}
 .detail-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 10px;border:1px solid #3a4d3c;border-radius:8px;background:#202d22;color:#cfe3b7;font-size:10px}
@@ -355,7 +356,8 @@ function renderCard(item,index){
   (localBaseName(item)!==item.baseType?'<div class="item-base-en">'+esc(item.baseType||'')+'</div>':'')+
   '<div class="category-tag">'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+(item.variant?' · '+esc(item.variant):'')+'</div>'+
   '</div></div>'+
-  '<div class="price-row"><div class="price">'+esc(priceText)+'</div><div class="price-label">PoE.Ninja 추정가</div></div>'+
+  '<div class="price-row"><div class="price">'+esc(priceText)+'</div><span class="currency-unit">'+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'화폐 단위 확인 불가')+'</span></div>'+
+  '<div class="price-label">PoE.Ninja 추정가 · '+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'기준 화폐 미확인')+' 기준</div>'+
   '<div class="item-meta">현재 등록 매물 '+(listCount===null?'정보 없음':listCount.toLocaleString('ko-KR')+'개')+(item.corrupted?' · 타락':'')+'</div>'+
   '<button class="detail-toggle" type="button" data-detail="'+index+'" aria-expanded="false">옵션 상세 보기＋</button>'+
   '<div class="mods" id="mods-'+index+'">'+modsHtml(item)+'</div>'+
@@ -410,7 +412,7 @@ function start(){
    document.getElementById('state-text').textContent=translations?'한글 데이터 연결됨':'데이터 연결됨';
    document.getElementById('league').textContent='시세 리그: '+(json.league&&json.league.name||'확인 불가');
    var updated=json.updatedAt?new Date(json.updatedAt):null;
-   document.getElementById('data-info').textContent=items.length.toLocaleString('ko-KR')+'개 아이템 · '+(updated&&!isNaN(updated)?updated.toLocaleString('ko-KR')+' 갱신':'갱신 시각 확인 불가')+(translations?' · 한국어 옵션 사전 연결':' · 옵션 원문 표시');
+   document.getElementById('data-info').textContent=items.length.toLocaleString('ko-KR')+'개 아이템 · 가격 단위: '+((json.currencyUnit&&json.currencyUnit.name)||'미확인')+' · '+(updated&&!isNaN(updated)?updated.toLocaleString('ko-KR')+' 갱신':'갱신 시각 확인 불가')+(translations?' · 한국어 옵션 사전 연결':' · 옵션 원문 표시');
    renderPopular();
    showResults('');
    if(json.errors&&json.errors.length)tell('일부 분류 데이터만 수집됐습니다: '+json.errors.map(function(e){return e.label;}).join(', '),true);
