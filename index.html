@@ -1,80 +1,306 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151c"><meta name="description" content="PoE2 아이템 도감과 공개 시세를 한눈에 확인하는 팬 대시보드">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101811">
+<meta name="description" content="Path of Exile 2 고유 아이템 이름 검색과 공개 시세 조회">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
 <title>PoE2 고유 장비 감정기</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#101811;--surface:#19231b;--surface2:#202d22;--line:#3a4b3b;--text:#f0f3ed;--muted:#a4b0a3;--accent:#b5ef72;--green:#78d5a3;--red:#f08c8c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border:1px solid #87683c;border-radius:9px;color:var(--accent);display:grid;place-items:center;font:14px 'DM Mono'}.brand strong{font-size:15px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}.status{font-size:11px;color:var(--muted)}.status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px}
-.hero{padding:30px 0 22px}.eyebrow{font:10px 'DM Mono';letter-spacing:1.5px;color:var(--accent)}h1{font-size:27px;line-height:1.35;margin:8px 0 5px;letter-spacing:-.7px}.hero p{font-size:12px;color:var(--muted);margin:0}
-.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:18px}.tab{border:0;background:transparent;color:var(--muted);padding:12px 16px;font-size:12px;border-bottom:2px solid transparent}.tab.active{color:var(--accent);border-color:var(--accent)}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}.field{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:10px 12px;min-height:40px}.field:focus{outline:1px solid var(--accent);border-color:var(--accent)}select.field{min-width:150px}.search{flex:1;min-width:190px}.btn{border:1px solid #80623b;background:var(--accent);color:#17130c;border-radius:7px;padding:10px 15px;font-weight:700;font-size:12px}.btn.sub{background:var(--surface);color:var(--accent);border-color:var(--line)}
-.notice{padding:11px 13px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;font-size:11px;margin:12px 0}.notice.error{border-color:#744343;color:#f1aaaa}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px}.stat small{color:var(--muted);font-size:10px}.stat b{display:block;font:500 19px 'DM Mono';margin-top:7px}
-.heading{display:flex;align-items:end;justify-content:space-between;margin:22px 0 12px}.heading h2{font-size:17px;margin:0}.heading span{color:var(--muted);font-size:10px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.item{position:relative;display:flex;gap:11px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}.item img,.placeholder{width:54px;height:54px;object-fit:contain;flex:none;background:#111820;border:1px solid var(--line);border-radius:6px}.placeholder{display:grid;place-items:center;color:var(--accent);font-size:22px}.itemmain{min-width:0;flex:1;padding-right:16px}.itemname{font-size:12px;font-weight:700;line-height:1.5}.base{font-size:10px;color:var(--muted);margin-top:2px}.price{font:500 15px 'DM Mono';color:var(--accent);margin-top:7px}.meta{font-size:9px;color:var(--muted);margin-top:3px}.star{position:absolute;right:8px;top:7px;border:0;background:none;color:var(--accent);font-size:17px;padding:2px}.detailbtn{border:0;background:none;color:#c8a66c;font-size:10px;padding:6px 0 0}
-.empty{grid-column:1/-1;text-align:center;padding:38px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:11px}.empty b{display:block;color:var(--text);margin-bottom:6px}
-.tablebox{overflow:auto;border:1px solid var(--line);border-radius:8px}.table{border-collapse:collapse;width:100%;min-width:540px;font-size:11px}.table th,.table td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:500;background:var(--surface2)}.table tr:last-child td{border-bottom:0}.table td:last-child{color:var(--accent);font-family:'DM Mono';text-align:right}
-.detail{margin:14px 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.detail h3{margin:0 0 5px;font-size:16px}.modlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.mod{background:var(--surface2);border-radius:6px;padding:10px;font-size:11px;line-height:1.6}.muted{color:var(--muted);font-size:10px}
-.source{margin:28px 0 16px;padding:12px 14px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:10px;line-height:1.8}.source a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:17px 0 24px;color:var(--muted);font-size:9px;display:flex;justify-content:space-between}
-.panel{display:none}.panel.active{display:block}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:0 13px}.hero{padding:24px 0 17px}h1{font-size:23px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.tabs{overflow:auto}.tab{white-space:nowrap;padding:11px}.modlist{grid-template-columns:1fr}.status{font-size:0}.status:before{margin:0}footer{display:block;line-height:2}}
+:root{color-scheme:dark;--bg:#101811;--panel:#19251c;--panel2:#202f23;--line:#3a503d;--text:#f2f5ed;--muted:#a5b2a2;--accent:#b5ef72;--gold:#d9bd7b;--red:#f19a8c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -25%,#263d28 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(920px,100%);margin:auto;padding:0 22px}
+header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(181,239,114,.12)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:17px;background:#233b27;border:1px solid #54724d;display:grid;place-items:center;color:var(--accent);font-size:27px;font-weight:900}
+.brand-name{font:700 12px/1.2 ui-monospace,monospace;letter-spacing:2.2px;color:#d8e4d4}
+.brand-title{font-size:19px;font-weight:800;letter-spacing:-.6px;margin-top:4px}
+.header-state{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#8c9a8d}
+.dot.ok{background:var(--accent);box-shadow:0 0 10px #b5ef7270}
+main{padding:42px 0 60px}
+.eyebrow{font:11px ui-monospace,monospace;letter-spacing:2px;color:var(--accent)}
+h1{font-size:34px;line-height:1.25;letter-spacing:-1.4px;margin:10px 0 9px}
+.sub{font-size:13px;color:var(--muted);margin:0}
+.search-panel{margin-top:28px;padding:26px;border:1px solid #455d46;border-radius:24px;background:linear-gradient(145deg,#1b2c1e,#17231a);box-shadow:0 22px 70px #0004}
+.search-label{display:block;font-size:17px;font-weight:800;margin-bottom:13px}
+.search-row{display:flex;gap:10px;position:relative}
+.search-wrap{position:relative;flex:1;min-width:0}
+#search{width:100%;height:60px;border:1px solid #526b52;border-radius:15px;background:#101a12;color:var(--text);padding:0 18px;font-size:16px;outline:none}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b5ef7217}
+#search::placeholder{color:#718070}
+#search-button{width:118px;flex:none;border:0;border-radius:15px;background:var(--accent);color:#182014;font-weight:900;font-size:17px}
+#search-button:hover{filter:brightness(1.06)}
+.suggestions{display:none;position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:10;max-height:300px;overflow:auto;background:#111b13;border:1px solid #53694e;border-radius:13px;box-shadow:0 16px 35px #0009;padding:5px}
+.suggestions.open{display:block}
+.suggestion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--text);padding:10px 12px;font-size:13px}
+.suggestion:hover,.suggestion[aria-selected=true]{background:#263b29}
+.suggestion small{color:var(--muted);font-size:10px;white-space:nowrap}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px}
+.filter-label{font-size:12px;color:var(--muted)}
+#category{min-width:185px;height:43px;padding:0 12px;border-radius:11px;border:1px solid #465b47;background:#101a12;color:var(--text)}
+.data-line{display:flex;justify-content:space-between;gap:12px;margin:18px 2px 0;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.message{display:none;margin-top:15px;padding:12px 14px;border:1px solid #52694f;border-radius:11px;background:#1c2b1e;color:#cad8c3;font-size:12px}
+.message.show{display:block}.message.error{border-color:#80544d;color:#ffb5a8;background:#2c1d1b}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:36px 0 14px}
+.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}
+.section-head span{font-size:11px;color:var(--muted)}
+.popular-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.popular{min-width:0;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:#18241a;color:var(--text);transition:.15s}
+.popular:hover{border-color:#8eae71;transform:translateY(-2px);background:#203123}
+.popular strong{display:block;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.popular small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.result{min-width:0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1c2a1e,#17221a);padding:15px}
+.result-top{display:flex;gap:13px;align-items:center}
+.item-icon,.icon-fallback{width:66px;height:66px;flex:none;object-fit:contain;border:1px solid #3b503c;border-radius:10px;background:#101811;padding:5px}
+.icon-fallback{display:grid;place-items:center;color:var(--gold);font-size:24px}
+.item-info{min-width:0;flex:1}
+.item-name{font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.item-base{font-size:11px;color:var(--muted);margin-top:4px}
+.category-tag{display:inline-block;margin-top:6px;color:#c1d5b7;font-size:10px}
+.price-row{display:flex;align-items:baseline;gap:7px;margin-top:13px}
+.price{font:700 23px ui-monospace,monospace;color:var(--accent);letter-spacing:-1px}
+.price-label{font-size:10px;color:var(--muted)}
+.item-meta{font-size:10px;color:var(--muted);margin-top:3px}
+.detail-toggle{margin-top:12px;padding:0;border:0;background:none;color:var(--gold);font-size:11px}
+.mods{display:none;border-top:1px solid #3a4b3b;margin-top:13px;padding-top:12px}
+.mods.open{display:block}
+.mod-group{margin-top:9px}
+.mod-group:first-child{margin-top:0}
+.mod-title{font-size:10px;font-weight:800;color:#d5c18f;margin-bottom:4px}
+.mod-line{font-size:11px;color:#d2dbce;line-height:1.65;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed #465a46;border-radius:15px;color:var(--muted);font-size:12px}
+.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:6px}
+footer{border-top:1px solid rgba(181,239,114,.12);padding:19px 0 26px;color:#819080;font-size:10px;line-height:1.8}
+footer a{color:#b5cf9b}
+@media(max-width:700px){.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 17px}header{height:75px}.logo{width:46px;height:46px;border-radius:14px}.brand-title{font-size:17px}.header-state{font-size:0}.header-state .dot{width:8px;height:8px}main{padding:29px 0 44px}h1{font-size:29px}.search-panel{padding:19px 15px;border-radius:19px;margin-top:23px}.search-row{gap:7px}#search{height:55px;padding:0 12px;font-size:14px}#search-button{width:83px;font-size:15px}.filters{align-items:flex-start;flex-direction:column;gap:7px}#category{width:100%}.data-line{font-size:10px}.section-head{margin-top:29px}.section-head h2{font-size:16px}.popular{padding:12px}.popular strong{font-size:11px}.item-icon,.icon-fallback{width:58px;height:58px}.price{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">鑑</div><div><div class="brand-name">PATH OF EXILE 2</div><div class="brand-title">고유 장비 감정기</div></div></div>
+  <div class="header-state"><span class="dot" id="state-dot"></span><span id="state-text">데이터 준비 중</span></div>
+</header>
+<main>
+  <div class="eyebrow">POE2 UNIQUE ITEM LOOKUP</div>
+  <h1>아이템 이름으로<br>시세와 옵션을 확인하세요.</h1>
+  <p class="sub">전체 고유 장비에서 검색하고, PoE.Ninja 공개 시세와 아이템 옵션을 한 번에 확인합니다.</p>
 
-/* 간단한 화면 구성 */
-.hero{padding:18px 0 12px}.hero .eyebrow,.hero p{display:none}h1{font-size:21px;margin:0}.tabs{margin-bottom:12px}.tab{padding:9px 12px}.toolbar{gap:7px;margin:10px 0}.field{min-height:36px;padding:8px 10px}.stats{display:none}.heading{margin:16px 0 9px}.heading h2{font-size:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.item{padding:9px;gap:8px}.item img,.placeholder{width:42px;height:42px}.itemname{font-size:11px}.price{font-size:13px;margin-top:4px}.meta{font-size:9px}.source{margin-top:18px}footer{padding:12px 0 18px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:15px 0 10px}h1{font-size:19px}.status{display:none}.tabs{gap:0}.tab{padding:9px 10px;font-size:11px}.toolbar select.field{min-width:0;flex:1}.search{min-width:0}.source{font-size:9px}}
+  <section class="search-panel">
+    <label class="search-label" for="search">아이템 이름</label>
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="search" type="search" autocomplete="off" placeholder="예: 헤드헌터, 목 죄이는 명령" aria-label="아이템 이름 검색" aria-autocomplete="list" aria-controls="suggestions">
+        <div class="suggestions" id="suggestions" role="listbox"></div>
+      </div>
+      <button id="search-button" type="button">검색</button>
+    </div>
+    <div class="filters">
+      <span class="filter-label">검색 범위</span>
+      <select id="category" aria-label="아이템 분류">
+        <option value="all">전체 고유 장비</option>
+        <option value="UniqueWeapons">고유 무기</option>
+        <option value="UniqueArmours">고유 방어구</option>
+        <option value="UniqueAccessories">고유 장신구</option>
+        <option value="UniqueFlasks">고유 플라스크</option>
+        <option value="UniqueCharms">고유 부적</option>
+        <option value="UniqueJewels">고유 주얼</option>
+        <option value="UniqueSanctumRelics">고유 유물</option>
+        <option value="UniqueTablets">고유 서판</option>
+        <option value="PrecursorTablets">선구자 서판</option>
+      </select>
+    </div>
+    <div class="data-line"><span id="league">리그 확인 중</span><span id="data-info">아이템 데이터 불러오는 중</span></div>
+    <div class="message" id="message" role="status"></div>
+  </section>
 
-/* 참조 화면 스타일 */
-body{background:#101811}.wrap{max-width:980px;padding:0 24px}header{height:82px;border:0}.logo{width:66px;height:66px;border-radius:22px;background:#203b27;border-color:#48694b;color:var(--accent);font-size:32px}.brand{gap:18px}.brand strong{font-size:16px;letter-spacing:3px}.brand small{font-size:24px;letter-spacing:-1px;color:#f0f3ed;font-weight:800}.hero{padding:22px 0 28px}.hero h1{font-size:30px}.searchbox{border:1px solid #405340;border-radius:25px;background:#1b2a1e;padding:28px 30px;margin:20px 0 34px}.searchbox label{display:block;font-size:20px;font-weight:800;margin-bottom:18px}.searchline{display:flex;gap:12px}.searchline .field{height:64px;border-radius:17px;background:#101b13;border-color:#4b604c;font-size:17px;padding:0 20px}.searchline .btn{min-width:125px;border-radius:17px;font-size:19px;background:#b5ef72;border:0}.leaguerow{display:flex;align-items:center;justify-content:space-between;margin-top:22px;color:var(--muted);font-size:16px}.leaguerow .field{min-width:220px;height:48px;border-radius:12px;background:#101b13}.datacount{margin:22px 0 0;color:var(--muted);font-size:14px}.categorybar{display:none}.tabs{display:none}.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.quick{min-height:96px;text-align:left;padding:18px 20px;border:1px solid #3e4b3f;border-radius:18px;background:#18221a;color:#e7d7ad}.quick b{display:block;font-size:18px;margin-bottom:8px}.quick span{color:var(--muted);font-size:13px}.heading{margin:30px 0 14px}.heading h2{font-size:21px}.popular .quick{min-height:82px}.notice{font-size:12px}.item{border-radius:14px;background:#19231b}.field{border-radius:12px}.source{border-radius:12px;border-left-color:var(--accent)}
-@media(max-width:560px){.wrap{padding:0 24px}.brand{gap:14px}.logo{width:64px;height:64px}.brand small{font-size:22px}.hero{padding:20px 0 10px}.hero h1{font-size:28px}.searchbox{padding:24px 20px;margin:20px 0 30px;border-radius:24px}.searchbox label{font-size:19px}.searchline{gap:10px}.searchline .field{height:62px;min-width:0;font-size:16px;padding:0 14px}.searchline .btn{min-width:105px;font-size:17px}.leaguerow{font-size:14px}.leaguerow .field{min-width:0;width:55%;font-size:13px}.datacount{font-size:13px}.quickgrid{gap:10px}.quick{min-height:92px;padding:16px 14px;border-radius:17px}.quick b{font-size:16px}.quick span{font-size:12px}.heading h2{font-size:19px}.grid{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<header><div class="brand"><div class="logo">鑑</div><div><strong>PATH OF EXILE 2</strong><small>고유 장비 감정기</small></div></div><div class="status" id="status">공개 데이터 확인 중</div></header>
-<section class="hero"><h1>고유 장비 감정기</h1></section>
-<nav class="tabs"><button class="tab active" data-tab="items">아이템 도감</button><button class="tab" data-tab="currency">화폐 시세</button><button class="tab" data-tab="options">옵션 모아보기</button><button class="tab" data-tab="favorites">즐겨찾기 <span id="favcount">0</span></button></nav>
-<section class="searchbox"><label for="search">아이템 이름</label><div class="searchline"><input class="field search" id="search" list="item-suggestions" autocomplete="off" placeholder="아이템 이름 입력"><datalist id="item-suggestions"></datalist><button class="btn" id="searchgo">검색</button></div><div class="leaguerow"><span>시세 리그</span><select class="field" id="league" aria-label="리그"><option>리그 불러오는 중</option></select></div><p class="datacount" id="datacount">고유 장비 데이터를 불러오는 중입니다.</p></section><div class="toolbar categorybar"><select class="field" id="category" aria-label="아이템 분류"><option value="UniqueWeapons">고유 무기</option><option value="UniqueArmours">고유 방어구</option><option value="UniqueAccessories">고유 장신구</option><option value="UniqueFlasks">고유 플라스크</option><option value="UniqueCharms">고유 부적</option><option value="UniqueJewels">고유 주얼</option><option value="UniqueSanctumRelics">고유 유물</option><option value="UniqueTablets">고유 서판</option><option value="PrecursorTablets">선구자 서판</option></select><button class="btn sub" id="refresh">새로고침 ↻</button><span class="muted" id="updated">갱신 시각 -</span></div>
-<div class="notice" id="notice">PoE.Ninja 공개 데이터에 직접 연결합니다. 서버 프록시는 사용하지 않습니다.</div>
-<section class="panel active" id="panel-items"><div class="heading"><h2>빠른 검색</h2></div><div class="quickgrid" id="quickgrid"></div><div class="heading"><h2>착용 사례가 많은 장비</h2><span>아이템 검색 바로가기</span></div><div class="quickgrid popular" id="populargrid"></div><div class="toolbar"><select class="field" id="sort"><option value="price">가격 높은 순</option><option value="low">가격 낮은 순</option><option value="name">이름순</option><option value="listings">등록 수 많은 순</option></select></div><div class="stats"><div class="stat"><small>아이템 수</small><b id="count">-</b></div><div class="stat"><small>평균 추정가</small><b id="average">-</b></div><div class="stat"><small>최저 추정가</small><b id="lowest">-</b></div><div class="stat"><small>총 등록 수</small><b id="listings">-</b></div></div><div class="heading"><h2>아이템 목록</h2><span id="shown">데이터 준비 중</span></div><div class="grid" id="items"><div class="empty"><b>데이터를 불러오는 중입니다.</b>잠시만 기다려 주세요.</div></div><div id="detail" hidden></div></section>
-<section class="panel" id="panel-currency"><div class="heading"><h2>화폐 교환 시세</h2><span>PoE.Ninja 공개 데이터</span></div><div class="toolbar"><select class="field" id="currencytype"><option value="Currency">기본 화폐</option><option value="Fragments">파편</option><option value="Abyss">심연</option><option value="UncutGems">미절단 젬</option><option value="LineageSupportGems">계보 보조 젬</option><option value="Essences">정수</option><option value="SoulCores">영혼 핵</option><option value="Idols">우상</option><option value="Runes">룬</option><option value="Ritual">징조</option><option value="Expedition">탐험</option><option value="Delirium">환영</option><option value="Breach">균열 촉매</option><option value="Verisium">베리시움</option></select></div><div class="stats"><div class="stat"><small>기준 화폐</small><b id="primary">-</b></div><div class="stat"><small>표시 항목</small><b id="ccount">-</b></div><div class="stat"><small>최고 거래량</small><b id="volume">-</b></div><div class="stat"><small>상태</small><b id="cstatus">-</b></div></div><div class="tablebox"><table class="table"><thead><tr><th>화폐</th><th>상대 화폐</th><th>교환 비율</th><th>기준 가격</th></tr></thead><tbody id="currencyrows"><tr><td colspan="4">화폐 시세를 불러오세요.</td></tr></tbody></table></div></section>
-<section class="panel" id="panel-options"><div class="heading"><h2>옵션 모아보기</h2><span>불러온 고유 아이템 기준</span></div><div class="notice">이 화면은 PoE.Ninja 응답에 포함된 옵션만 모아 보여줍니다. 모든 희귀 아이템의 접두·접미 옵션과 수치 범위를 제공하는 전체 크래프팅 데이터베이스는 아닙니다.</div><div class="toolbar"><input class="field search" id="modsearch" placeholder="아이템 또는 옵션 검색"><select class="field" id="modkind"><option value="all">모든 옵션</option><option value="implicit">고정 옵션</option><option value="explicit">명시 옵션</option><option value="property">기본 속성</option><option value="skill">부여 스킬</option></select></div><div class="grid" id="optionlist"><div class="empty"><b>아이템 데이터를 먼저 불러오세요.</b></div></div></section>
-<section class="panel" id="panel-favorites"><div class="heading"><h2>즐겨찾기</h2><span>이 브라우저에 저장됩니다</span></div><div class="grid" id="favitems"><div class="empty"><b>저장한 아이템이 없습니다.</b>아이템 카드의 별표를 눌러 추가하세요.</div></div></section>
-<div class="source"><b style="color:var(--accent)">데이터 출처</b><br>시세: <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noreferrer">PoE.Ninja PoE2 Economy</a> · 아이템 옵션 참고: <a href="https://poe2db.tw/" target="_blank" rel="noreferrer">PoE2DB</a><br>시세는 공개 경제 데이터의 추정치이며 실제 체결가와 다를 수 있습니다. 이 사이트는 거래소 검색·거래·로그인 기능을 사용하지 않습니다.</div>
-<footer><span>POE2 시세 도감 · 비공식 팬 도구</span><span>서버 프록시 없음 · 데이터는 외부 공개 API에서 직접 조회</span></footer>
+  <section>
+    <div class="section-head"><h2>많이 찾는 아이템</h2><span>아이템을 누르면 바로 검색합니다</span></div>
+    <div class="popular-grid" id="popular"><div class="empty"><strong>아이템 목록을 불러오는 중입니다.</strong>잠시만 기다려 주세요.</div></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2 id="results-title">검색 결과</h2><span id="result-count">검색어를 입력하세요</span></div>
+    <div class="results" id="results"><div class="empty"><strong>찾을 아이템 이름을 입력하세요.</strong>입력하는 동안 전체 장비 이름이 자동완성됩니다.</div></div>
+  </section>
+</main>
+<footer>
+  시세 데이터: <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noopener noreferrer">PoE.Ninja PoE2 Economy</a> ·
+  상세 정보: <a href="https://poe2db.tw/" target="_blank" rel="noopener noreferrer">PoE2DB</a><br>
+  시세는 공개 데이터에 기반한 추정치이며 실제 거래 가격과 다를 수 있습니다. 데이터는 정적 파일로 제공되며 약 1시간 간격으로 갱신됩니다.
+</footer>
 </div>
 <script>
+(function(){
 'use strict';
-const API='https://poe.ninja/poe2/api/economy';
-const $=id=>document.getElementById(id);
-const names={UniqueWeapons:'고유 무기',UniqueArmours:'고유 방어구',UniqueAccessories:'고유 장신구',UniqueFlasks:'고유 플라스크',UniqueCharms:'고유 부적',UniqueJewels:'고유 주얼',UniqueSanctumRelics:'고유 유물',UniqueTablets:'고유 서판',PrecursorTablets:'선구자 서판'};
-const state={league:'',items:[],catalog:[],favorites:read(),primary:'',detail:null};
-function read(){try{return JSON.parse(localStorage.getItem('p2-atlas-favs')||'[]')}catch{return[]}}
-function save(){localStorage.setItem('p2-atlas-favs',JSON.stringify(state.favorites));$('favcount').textContent=state.favorites.length}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function n(v){return v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v)}
-function fmt(v){const x=n(v);return x===null?'—':x.toLocaleString('ko-KR',{maximumFractionDigits:2})}
-function msg(s,bad=false){$('notice').textContent=s;$('notice').classList.toggle('error',bad)}
-async function get(path){const r=await fetch(API+path,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-async function init(){try{const a=await get('/leagues');if(!Array.isArray(a)||!a.length)throw Error('리그 목록이 비어 있습니다.');$('league').innerHTML=a.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name||x.id)+'</option>').join('');state.league=a[0].id;await loadItems();await loadCatalog();$('status').textContent='공개 데이터 연결됨';$('status').style.color='var(--green)'}catch(e){fail(e)}}
-function fail(e){$('status').textContent='데이터 연결 실패';$('status').style.color='var(--red)';msg('데이터를 불러오지 못했습니다: '+e.message+'. 외부 API가 브라우저 직접 요청(CORS)을 허용하지 않으면 서버 없는 방식으로는 데이터를 읽을 수 없습니다.',true);$('items').innerHTML='<div class="empty"><b>데이터 연결을 확인할 수 없습니다.</b>'+esc(e.message)+'</div>'}
-async function loadItems(){const type=$('category').value;msg('아이템 시세를 불러오는 중입니다.');const d=await get('/stash/current/item/overview?league='+encodeURIComponent(state.league)+'&type='+encodeURIComponent(type));state.items=(d.lines||[]).map(x=>({...x,kind:type}));updateSuggestions();$('datacount').textContent=state.items.length+'개 고유 장비 · 공개 시세 데이터';$('updated').textContent='갱신 '+new Date().toLocaleTimeString('ko-KR');render();renderOptions();msg((names[type]||type)+' '+state.items.length+'개 로드 완료')}
-function render(){let a=state.items.filter(x=>(x.name+' '+x.baseType).toLowerCase().includes($('search').value.trim().toLowerCase()));const sort=$('sort').value;a.sort((x,y)=>sort==='name'?(x.name||'').localeCompare(y.name||''):sort==='low'?(n(x.primaryValue)??Infinity)-(n(y.primaryValue)??Infinity):sort==='listings'?(y.listingCount||0)-(x.listingCount||0):(n(y.primaryValue)??-1)-(n(x.primaryValue)??-1));$('count').textContent=state.items.length.toLocaleString('ko-KR');$('shown').textContent=a.length+'개 표시';const prices=state.items.map(x=>n(x.primaryValue)).filter(x=>x!==null);$('average').textContent=prices.length?fmt(prices.reduce((s,x)=>s+x,0)/prices.length):'—';$('lowest').textContent=prices.length?fmt(Math.min(...prices)):'—';$('listings').textContent=state.items.reduce((s,x)=>s+(Number(x.listingCount)||0),0).toLocaleString('ko-KR');$('items').innerHTML=a.length?a.map(card).join(''):'<div class="empty"><b>검색 결과가 없습니다.</b>검색어를 바꾸거나 분류를 선택해 주세요.</div>';wire()}
-function card(x){const key=String(x.itemId||x.id||x.name),fav=state.favorites.some(v=>v.key===key);return '<article class="item">'+(x.icon?'<img loading="lazy" src="'+esc(x.icon)+'" alt="">':'<div class="placeholder">◈</div>')+'<div class="itemmain"><div class="itemname">'+esc(x.name||'이름 없음')+'</div><div class="base">'+esc(x.baseType||'')+'</div><div class="price">'+fmt(x.primaryValue)+' '+esc(state.primary||'기준 화폐')+'</div><div class="meta">등록 '+fmt(x.listingCount)+'개</div><button class="detailbtn" data-detail="'+esc(key)+'">옵션 상세 보기 →</button></div><button class="star" data-star="'+esc(key)+'">'+(fav?'★':'☆')+'</button></article>'}
-function wire(){document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>toggle(b.dataset.star));document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>detail(b.dataset.detail))}
-function toggle(key){const x=state.items.find(v=>String(v.itemId||v.id||v.name)===key)||state.favorites.find(v=>v.key===key);if(!x)return;const i=state.favorites.findIndex(v=>v.key===key);if(i>=0)state.favorites.splice(i,1);else state.favorites.unshift({...x,key});save();render();favorites()}
-function favorites(){$('favitems').innerHTML=state.favorites.length?state.favorites.map(card).join(''):'<div class="empty"><b>저장한 아이템이 없습니다.</b>아이템 카드의 별표를 눌러 추가하세요.</div>';wire()}
-function detail(key){const x=state.items.find(v=>String(v.itemId||v.id||v.name)===key)||state.favorites.find(v=>v.key===key);if(!x)return;const gs=[['기본 속성',x.propertyModifiers],['고정 옵션',x.implicitModifiers],['명시 옵션',x.explicitModifiers],['부여 스킬',x.grantedSkillModifiers]];const content=gs.filter(g=>Array.isArray(g[1])&&g[1].length).map(g=>'<div class="mod"><b>'+g[0]+'</b><br>'+g[1].map(m=>esc(typeof m==='string'?m:(m.text||m.name||JSON.stringify(m)))).join('<br>')+'</div>').join('');$('detail').hidden=false;$('detail').innerHTML='<div class="detail"><h3>'+esc(x.name)+'</h3><div class="muted">'+esc(x.baseType||'')+' · 추정가 '+fmt(x.primaryValue)+' '+esc(state.primary)+'</div><div class="modlist">'+(content||'<div class="mod">이 데이터에는 상세 옵션이 포함되지 않았습니다.</div>')+'</div></div>';$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function renderOptions(){const q=$('modsearch').value.trim().toLowerCase(),kind=$('modkind').value,out=[];for(const x of state.items)for(const [k,label,arr] of [['implicit','고정 옵션',x.implicitModifiers],['explicit','명시 옵션',x.explicitModifiers],['property','기본 속성',x.propertyModifiers],['skill','부여 스킬',x.grantedSkillModifiers]])if(kind==='all'||kind===k)(arr||[]).forEach(m=>{const t=typeof m==='string'?m:(m.text||m.name||JSON.stringify(m));if((x.name+' '+t).toLowerCase().includes(q))out.push({name:x.name,text:t,label})});$('optionlist').innerHTML=out.length?out.slice(0,200).map(o=>'<article class="item"><div class="itemmain"><div class="itemname">'+esc(o.name)+'</div><div class="base">'+o.label+'</div><div class="meta">'+esc(o.text)+'</div></div></article>').join(''):'<div class="empty"><b>표시할 옵션이 없습니다.</b>다른 검색어를 입력해 보세요.</div>'}
-async function currency(){const type=$('currencytype').value;msg('화폐 시세를 불러오는 중입니다.');const d=await get('/exchange/current/overview?league='+encodeURIComponent(state.league)+'&type='+encodeURIComponent(type));state.primary=d.core?.primary||'';$('primary').textContent=state.primary||'—';const lines=d.lines||[];$('ccount').textContent=lines.length;$('cstatus').textContent='정상';$('volume').textContent=fmt(Math.max(0,...lines.map(x=>Number(x.volumePrimaryValue)||0)));$('currencyrows').innerHTML=lines.length?lines.slice().sort((a,b)=>(b.volumePrimaryValue||0)-(a.volumePrimaryValue||0)).map(x=>{const meta=d.core?.items?.[x.id]||{};return '<tr><td>'+esc(meta.name||x.id)+'</td><td>'+esc(x.maxVolumeCurrency||'—')+'</td><td>'+fmt(x.maxVolumeRate)+'</td><td>'+fmt(x.primaryValue)+'</td></tr>'}).join(''):'<tr><td colspan="4">표시할 데이터가 없습니다.</td></tr>';msg('화폐 시세 '+lines.length+'개 로드 완료')}
-function switchTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+t));if(t==='favorites')favorites();if(t==='options')renderOptions();if(t==='currency')currency().catch(fail)}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('league').onchange=()=>{state.league=$('league').value;loadItems().catch(fail)};$('category').onchange=()=>loadItems().catch(fail);$('refresh').onclick=()=>loadItems().catch(fail);$('search').oninput=render;$('sort').onchange=render;$('currencytype').onchange=()=>currency().catch(fail);$('modsearch').oninput=renderOptions;$('modkind').onchange=renderOptions;save();init();
-const quickItems=[['목 죄이는 명령','투구'],['헤드헌터','허리띠'],['벤토의 도박','반지'],['별의 보석','목걸이'],['초록엄니','한손 검'],['과부우박','활'],['가라앉은 함선','갑옷'],['가시 왕관','투구']];
-function buildQuick(){const make=(x)=>'<button class="quick" data-q="'+esc(x[0])+'"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></button>'; $('quickgrid').innerHTML=quickItems.map(make).join('');$('populargrid').innerHTML=quickItems.slice(0,4).map(make).join('');document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('search').value=b.dataset.q;render();$('items').scrollIntoView({behavior:'smooth',block:'start'});});}
-buildQuick();
-async function loadCatalog(){const types=Object.keys(names);const results=await Promise.allSettled(types.map(type=>get('/stash/current/item/overview?league='+encodeURIComponent(state.league)+'&type='+encodeURIComponent(type))));const byName=new Map();results.forEach((r,i)=>{if(r.status==='fulfilled'){(r.value.lines||[]).forEach(x=>{if(x.name&&!byName.has(x.name))byName.set(x.name,{name:x.name,baseType:x.baseType||'',kind:types[i]})})}});state.catalog=[...byName.values()].sort((a,b)=>a.name.localeCompare(b.name,'ko'));updateSuggestions();$('datacount').textContent=state.catalog.length+'개 아이템 이름 등록 · '+state.items.length+'개 시세 표시';if(!state.catalog.length)msg('전체 아이템 자동완성 데이터를 가져오지 못했습니다. 현재 분류의 목록만 표시합니다.',true)}\nfunction updateSuggestions(){const input=$('item-suggestions');const seen=new Set();const list=(state.catalog.length?state.catalog:state.items).filter(x=>x.name).sort((a,b)=>a.name.localeCompare(b.name,'ko'));input.innerHTML=list.filter(x=>{const k=x.name.trim();if(seen.has(k))return false;seen.add(k);return true}).map(x=>'<option value="'+esc(x.name)+'">'+esc(x.baseType||'')+'</option>').join('');}
-$('search').addEventListener('input',()=>{render();});
-$('search').addEventListener('change',()=>{render();});
-$('searchgo').onclick=()=>{render();$('items').scrollIntoView({behavior:'smooth',block:'start'});};$('datacount').textContent='고유 장비 데이터는 리그와 분류를 선택해 확인할 수 있습니다.';
-
-</script></body></html>
+var data=null;
+var items=[];
+var visibleSuggestions=[];
+var activeSuggestion=-1;
+var input=document.getElementById('search');
+var suggestionBox=document.getElementById('suggestions');
+var category=document.getElementById('category');
+var results=document.getElementById('results');
+var message=document.getElementById('message');
+var categoryNames={
+ UniqueWeapons:'고유 무기',UniqueArmours:'고유 방어구',UniqueAccessories:'고유 장신구',
+ UniqueFlasks:'고유 플라스크',UniqueCharms:'고유 부적',UniqueJewels:'고유 주얼',
+ UniqueSanctumRelics:'고유 유물',UniqueTablets:'고유 서판',PrecursorTablets:'선구자 서판'
+};
+function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function number(value){var n=Number(value);return Number.isFinite(n)?n:null;}
+function fmt(value){var n=number(value);return n===null?'가격 정보 없음':n.toLocaleString('ko-KR',{maximumFractionDigits:2});}
+function tell(text,isError){message.textContent=text;message.className='message show'+(isError?' error':'');}
+function clearMessage(){message.textContent='';message.className='message';}
+function itemKey(item){return [item.itemId||item.id||item.name,item.categoryKey||'',item.variant||''].join('|');}
+function uniqueNames(list){var map=new Map();list.forEach(function(item){var name=(item.name||'').trim();if(name&&!map.has(name))map.set(name,item);});return Array.from(map.values()).sort(function(a,b){return a.name.localeCompare(b.name,'ko');});}
+function candidates(){var type=category.value;return items.filter(function(item){return type==='all'||item.categoryKey===type;});}
+function renderSuggestions(query){
+ var q=query.trim().toLocaleLowerCase('ko');
+ suggestionBox.innerHTML='';
+ activeSuggestion=-1;
+ if(!q){suggestionBox.classList.remove('open');visibleSuggestions=[];return;}
+ visibleSuggestions=uniqueNames(candidates().filter(function(item){return (item.name+' '+(item.baseType||'')).toLocaleLowerCase('ko').includes(q);})).slice(0,9);
+ if(!visibleSuggestions.length){suggestionBox.classList.remove('open');return;}
+ suggestionBox.innerHTML=visibleSuggestions.map(function(item,index){
+  return '<button type="button" class="suggestion" role="option" aria-selected="false" data-suggestion="'+index+'"><span>'+esc(item.name)+'</span><small>'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
+ }).join('');
+ suggestionBox.classList.add('open');
+}
+function modsHtml(item){
+ var groups=[
+  ['고정 옵션',item.implicitModifiers],
+  ['명시 옵션',item.explicitModifiers],
+  ['기본 속성',item.propertyModifiers],
+  ['부여 스킬',item.grantedSkillModifiers],
+  ['요구 조건',item.requirementModifiers],
+  ['유틸리티',item.utilityModifiers]
+ ];
+ var html=groups.filter(function(group){return Array.isArray(group[1])&&group[1].length;}).map(function(group){
+  var lines=group[1].slice(0,12).map(function(mod){
+   if(typeof mod==='string')return mod;
+   return mod.text||mod.name||'';
+  }).filter(Boolean);
+  if(!lines.length)return '';
+  return '<div class="mod-group"><div class="mod-title">'+esc(group[0])+'</div>'+lines.map(function(line){return '<div class="mod-line">'+esc(line)+'</div>';}).join('')+'</div>';
+ }).join('');
+ if(item.flavourText)html+='<div class="mod-group"><div class="mod-title">설명</div><div class="mod-line">'+esc(item.flavourText)+'</div></div>';
+ return html||'<div class="mod-line">제공된 시세 데이터에 상세 옵션이 포함되어 있지 않습니다.</div>';
+}
+function renderCard(item,index){
+ var icon=item.icon?'<img class="item-icon" loading="lazy" src="'+esc(item.icon)+'" alt="">':'<div class="icon-fallback">◈</div>';
+ var price=number(item.primaryValue);
+ var priceText=price===null?'가격 정보 없음':fmt(price);
+ var listCount=number(item.listingCount);
+ return '<article class="result">'+
+  '<div class="result-top">'+icon+'<div class="item-info">'+
+  '<div class="item-name">'+esc(item.name)+'</div>'+
+  '<div class="item-base">'+esc(item.baseType||'')+'</div>'+
+  '<div class="category-tag">'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+(item.variant?' · '+esc(item.variant):'')+'</div>'+
+  '</div></div>'+
+  '<div class="price-row"><div class="price">'+esc(priceText)+'</div><div class="price-label">PoE.Ninja 추정가</div></div>'+
+  '<div class="item-meta">현재 등록 매물 '+(listCount===null?'정보 없음':listCount.toLocaleString('ko-KR')+'개')+(item.corrupted?' · 타락':'')+'</div>'+
+  '<button class="detail-toggle" type="button" data-detail="'+index+'" aria-expanded="false">옵션 상세 보기＋</button>'+
+  '<div class="mods" id="mods-'+index+'">'+modsHtml(item)+'</div>'+
+  '</article>';
+}
+function showResults(query){
+ clearMessage();
+ var q=(query||'').trim().toLocaleLowerCase('ko');
+ var found=candidates();
+ if(q)found=found.filter(function(item){return (item.name+' '+(item.baseType||'')).toLocaleLowerCase('ko').includes(q);});
+ found.sort(function(a,b){
+  var aPrice=number(a.primaryValue),bPrice=number(b.primaryValue);
+  if(aPrice===null)return 1;if(bPrice===null)return -1;
+  return bPrice-aPrice;
+ });
+ var label=query.trim()?'"'+query.trim()+'" 검색 결과':'인기 아이템';
+ document.getElementById('results-title').textContent=label;
+ document.getElementById('result-count').textContent=found.length+'개';
+ if(!found.length){
+  results.innerHTML='<div class="empty"><strong>검색 결과가 없습니다.</strong>아이템 이름을 확인하거나 검색 범위를 전체 고유 장비로 바꿔 보세요.</div>';
+  return;
+ }
+ var displayed=found.slice(0,40);
+ results.innerHTML=displayed.map(renderCard).join('');
+ if(found.length>40)document.getElementById('result-count').textContent=found.length+'개 중 40개 표시';
+}
+function submitSearch(value){
+ var q=(value==null?input.value:value).trim();
+ input.value=q;
+ suggestionBox.classList.remove('open');
+ showResults(q);
+}
+function renderPopular(){
+ var sorted=items.slice().sort(function(a,b){return (number(b.listingCount)||0)-(number(a.listingCount)||0);});
+ var popular=uniqueNames(sorted).slice(0,8);
+ document.getElementById('popular').innerHTML=popular.map(function(item){
+  return '<button class="popular" type="button" data-popular="'+esc(item.name)+'"><strong>'+esc(item.name)+'</strong><small>'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
+ }).join('')||'<div class="empty"><strong>인기 아이템이 없습니다.</strong>데이터가 갱신되면 여기에 표시됩니다.</div>';
+}
+function start(){
+ fetch('./data/market.json',{cache:'no-store'})
+  .then(function(response){if(!response.ok)throw new Error('시세 자료를 아직 게시하지 않았습니다.');return response.json();})
+  .then(function(json){
+   if(!json||!Array.isArray(json.items)||!json.items.length)throw new Error('아이템 데이터가 비어 있습니다.');
+   data=json;items=json.items;
+   document.getElementById('state-dot').classList.add('ok');
+   document.getElementById('state-text').textContent='데이터 연결됨';
+   document.getElementById('league').textContent='시세 리그: '+(json.league&&json.league.name||'확인 불가');
+   var updated=json.updatedAt?new Date(json.updatedAt):null;
+   document.getElementById('data-info').textContent=items.length.toLocaleString('ko-KR')+'개 아이템 · '+(updated&&!isNaN(updated)?updated.toLocaleString('ko-KR')+' 갱신':'갱신 시각 확인 불가');
+   renderPopular();
+   showResults('');
+   if(json.errors&&json.errors.length)tell('일부 분류 데이터만 수집됐습니다: '+json.errors.map(function(e){return e.label;}).join(', '),true);
+  })
+  .catch(function(error){
+   document.getElementById('state-text').textContent='데이터 준비 안 됨';
+   tell(error.message+' GitHub Actions에서 데이터 수집 작업이 성공했는지 확인해야 합니다.',true);
+   document.getElementById('popular').innerHTML='<div class="empty"><strong>아이템 데이터를 불러오지 못했습니다.</strong>데이터 수집 작업이 완료된 뒤 다시 열어 주세요.</div>';
+   results.innerHTML='<div class="empty"><strong>시세 데이터가 아직 준비되지 않았습니다.</strong>자료가 게시되면 자동완성과 검색이 활성화됩니다.</div>';
+  });
+}
+input.addEventListener('input',function(){renderSuggestions(input.value);});
+input.addEventListener('keydown',function(event){
+ if(!suggestionBox.classList.contains('open')){if(event.key==='Enter')submitSearch();return;}
+ if(event.key==='ArrowDown'){event.preventDefault();activeSuggestion=Math.min(activeSuggestion+1,visibleSuggestions.length-1);}
+ else if(event.key==='ArrowUp'){event.preventDefault();activeSuggestion=Math.max(activeSuggestion-1,0);}
+ else if(event.key==='Escape'){suggestionBox.classList.remove('open');return;}
+ else if(event.key==='Enter'){event.preventDefault();var picked=visibleSuggestions[activeSuggestion>=0?activeSuggestion:0];if(picked)submitSearch(picked.name);return;}
+ Array.from(suggestionBox.querySelectorAll('.suggestion')).forEach(function(button,index){button.setAttribute('aria-selected',index===activeSuggestion?'true':'false');});
+});
+suggestionBox.addEventListener('click',function(event){
+ var button=event.target.closest('[data-suggestion]');
+ if(button){var picked=visibleSuggestions[Number(button.dataset.suggestion)];if(picked)submitSearch(picked.name);}
+});
+document.getElementById('search-button').addEventListener('click',function(){submitSearch();});
+category.addEventListener('change',function(){renderSuggestions(input.value);if(input.value.trim())showResults(input.value);});
+document.getElementById('popular').addEventListener('click',function(event){
+ var button=event.target.closest('[data-popular]');
+ if(button){category.value='all';submitSearch(button.dataset.popular);}
+});
+results.addEventListener('click',function(event){
+ var button=event.target.closest('[data-detail]');
+ if(!button)return;
+ var panel=document.getElementById('mods-'+button.dataset.detail);
+ var open=panel.classList.toggle('open');
+ button.setAttribute('aria-expanded',open?'true':'false');
+ button.textContent=open?'옵션 상세 닫기－':'옵션 상세 보기＋';
+});
+document.addEventListener('click',function(event){
+ if(!event.target.closest('.search-wrap'))suggestionBox.classList.remove('open');
+});
+start();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+})();
+</script>
+</body>
+</html>
