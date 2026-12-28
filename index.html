@@ -81,6 +81,54 @@ footer{border-top:1px solid rgba(181,239,114,.12);padding:19px 0 26px;color:#819
 footer a{color:#b5cf9b}
 @media(max-width:700px){.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
 @media(max-width:520px){.wrap{padding:0 17px}header{height:75px}.logo{width:46px;height:46px;border-radius:14px}.brand-title{font-size:17px}.header-state{font-size:0}.header-state .dot{width:8px;height:8px}main{padding:29px 0 44px}h1{font-size:29px}.search-panel{padding:19px 15px;border-radius:19px;margin-top:23px}.search-row{gap:7px}#search{height:55px;padding:0 12px;font-size:14px}#search-button{width:83px;font-size:15px}.filters{align-items:flex-start;flex-direction:column;gap:7px}#category{width:100%}.data-line{font-size:10px}.section-head{margin-top:29px}.section-head h2{font-size:16px}.popular{padding:12px}.popular strong{font-size:11px}.item-icon,.icon-fallback{width:58px;height:58px}.price{font-size:21px}}
+
+/* 정돈된 카드/검색 UI */
+.wrap{width:min(980px,100%)}
+header{height:78px;border-bottom:1px solid rgba(181,239,114,.16)}
+.logo{width:46px;height:46px;border-radius:14px;font-size:23px;box-shadow:inset 0 0 0 1px #ffffff08}
+.brand-title{font-size:18px}
+main{padding:34px 0 56px}
+h1{font-size:32px;line-height:1.3;letter-spacing:-1.2px}
+.search-panel{padding:24px;border-radius:20px;border-color:#354a37;background:linear-gradient(145deg,#1a281d,#172119);box-shadow:0 16px 42px #0003}
+.search-label{font-size:15px;margin-bottom:10px}
+#search{height:56px;border-radius:13px;background:#0f1811;border-color:#415744}
+#search-button{width:108px;border-radius:13px;font-size:15px}
+#category{height:40px;border-radius:10px}
+.data-line{margin-top:15px;font-size:10px}
+.section-head{margin:30px 0 12px}
+.section-head h2{font-size:16px}
+.popular-grid{gap:9px}
+.popular{padding:13px;border-radius:12px;background:#18231a;border-color:#314433}
+.popular:hover{transform:translateY(-1px);border-color:#8cae71}
+.popular strong{font-size:12px}
+.popular small{font-size:10px;line-height:1.45}
+.results{gap:10px}
+.result{padding:15px;border-radius:13px;background:#19251c;border-color:#344735;transition:border-color .15s,transform .15s}
+.result:hover{border-color:#526b4d;transform:translateY(-1px)}
+.item-icon,.icon-fallback{width:60px;height:60px;border-radius:10px;background:#111a12;border-color:#344735}
+.item-name{font-size:14px;line-height:1.4}
+.item-name-en{font-size:10px;color:#849381;margin-top:3px;overflow-wrap:anywhere}
+.item-base{font-size:11px;color:#d5dfd1;margin-top:5px}
+.item-base-en{font-size:10px;color:#7f8d7d;margin-top:1px}
+.category-tag{font-size:10px;margin-top:5px;color:#b8cdab}
+.price-row{margin-top:12px;padding-top:10px;border-top:1px solid #2c3b2e}
+.price{font-size:21px}
+.price-label{font-size:10px}
+.item-meta{font-size:10px;margin-top:4px}
+.detail-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 10px;border:1px solid #3a4d3c;border-radius:8px;background:#202d22;color:#cfe3b7;font-size:10px}
+.detail-toggle:hover{border-color:#78945f;background:#263729}
+.mods{border-top:1px solid #344735;margin-top:12px;padding-top:12px}
+.mod-group{margin:12px 0 0;padding:10px 11px;border:1px solid #304132;border-radius:10px;background:#151f17}
+.mod-group:first-child{margin-top:0}
+.mod-title{font-size:10px;color:#b5ef72;letter-spacing:.2px;margin-bottom:6px}
+.mod-line{position:relative;padding:3px 0 3px 12px;color:#e0e8dc;font-size:11px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.mod-line:before{content:'';position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:#8fae70}
+.mod-line + .mod-line{border-top:1px solid #273429}
+.untranslated{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:4px;background:#30372d;color:#a5b09d;font-size:9px;vertical-align:1px}
+.message{border-radius:10px}
+.empty{padding:28px 16px;border-radius:13px}
+footer{margin-top:6px;font-size:10px}
+@media(max-width:520px){header{height:70px}.logo{width:42px;height:42px}main{padding:25px 0 42px}h1{font-size:28px}.search-panel{padding:17px 14px;border-radius:16px}.search-row{gap:7px}#search{height:52px}#search-button{width:82px}.results{gap:9px}.result{padding:13px}.item-icon,.icon-fallback{width:54px;height:54px}.price{font-size:20px}.mod-group{padding:9px}}
 </style>
 </head>
 <body>
@@ -142,6 +190,9 @@ footer a{color:#b5cf9b}
 (function(){
 'use strict';
 var data=null;
+var translations=null;
+var koreanUniqueNames=Object.create(null);
+var koreanBaseNames=Object.create(null);
 var items=[];
 var visibleSuggestions=[];
 var activeSuggestion=-1;
@@ -166,7 +217,72 @@ var koreanAliases={
  'Crown of Thorns':['가시 왕관']
 };
 function aliasesFor(item){return koreanAliases[item.name]||[];}
-function searchable(item){return [item.name,item.baseType].concat(aliasesFor(item)).join(' ').toLocaleLowerCase('ko');}
+function localItemName(item){return koreanUniqueNames[item.name]||aliasesFor(item)[0]||item.name;}
+function localBaseName(item){return koreanBaseNames[item.baseType]||item.baseType||'';}
+function searchable(item){return [item.name,item.baseType,localItemName(item),localBaseName(item)].concat(aliasesFor(item)).join(' ').toLocaleLowerCase('ko');}
+function buildTranslationIndexes(){
+ koreanUniqueNames=Object.create(null);koreanBaseNames=Object.create(null);
+ if(!translations)return;
+ Object.keys(translations.uniques||{}).forEach(function(ko){var en=translations.uniques[ko];if(en&&!koreanUniqueNames[en])koreanUniqueNames[en]=ko;});
+ Object.keys(translations.bases||{}).forEach(function(ko){var en=translations.bases[ko];if(en&&!koreanBaseNames[en])koreanBaseNames[en]=ko;});
+}
+function statKey(text){
+ return String(text).toLowerCase()
+  .replace(/[+-]?\\(?\\d+(?:[.,]\\d+)?(?:\\s*[-–—]\\s*[+-]?\\d+(?:[.,]\\d+)?)?\\)?(?:\\([^)]*\\))?/g,'#')
+  .replace(/[+-]#/g,'#').replace(/\\s+/g,' ').trim().replace(/ё/g,'е');
+}
+function numericValues(text){
+ return String(text).match(/[+-]?\\(?\\d+(?:[.,]\\d+)?(?:\\s*[-–—]\\s*[+-]?\\d+(?:[.,]\\d+)?)?\\)?(?:\\([^)]*\\))?/g)||[];
+}
+function cleanGameMarkup(text){
+ return String(text||'').replace(/\\[([^|\\]]+)\\|([^\\]]+)\\]/g,'$2').replace(/\\[([^\\]]+)\\]/g,'$1').replace(/\\s+/g,' ').trim();
+}
+var propertyLabels={
+ 'Armour':'방어도','Evasion':'회피','Evasion Rating':'회피','Energy Shield':'에너지 보호막','Runic Ward':'룬 수호',
+ 'Fire Damage':'화염 피해','Cold Damage':'냉기 피해','Lightning Damage':'번개 피해','Chaos Damage':'카오스 피해',
+ 'Critical Hit Chance':'치명타 확률','Critical Chance':'치명타 확률','Block chance':'막기 확률',
+ 'Attacks per Second':'초당 공격 횟수','Physical Damage':'물리 피해','Accuracy Rating':'정확도',
+ 'Spirit':'정신력','Life':'생명력','Mana':'마나','Ward':'룬 수호'
+};
+function fallbackKorean(text){
+ var s=text;
+ var m;
+ if((m=/^Level:\\s*(.+)$/i.exec(s)))return '요구 레벨 '+m[1];
+ if((m=/^Str:\\s*(.+)$/i.exec(s)))return '힘 '+m[1];
+ if((m=/^Dex:\\s*(.+)$/i.exec(s)))return '민첩 '+m[1];
+ if((m=/^Int:\\s*(.+)$/i.exec(s)))return '지능 '+m[1];
+ if((m=/^Has\\s+(.+?)\\s+Charm\\s+Slots?$/i.exec(s)))return '호신부 슬롯 '+m[1]+'개 보유';
+ if((m=/^Has\\s+(\\d+)\\s+Sockets?$/i.exec(s)))return '홈 '+m[1]+'개 보유';
+ if((m=/^Level\\s+(\\([^)]*\\)|\\d+)\\s+(.+)$/i.exec(s))){
+  var skill=(translations&&translations.names&&translations.names[m[2]])||m[2];
+  return '스킬 레벨 '+m[1]+' · '+skill;
+ }
+ if((m=/^([^:]+):\\s*(.*)$/.exec(s))){
+  var label=propertyLabels[m[1]]||m[1];
+  return label+': '+m[2];
+ }
+ return s;
+}
+function translateModifier(raw){
+ var clean=cleanGameMarkup(raw);
+ if(translations&&translations.toFrench){
+  var key=statKey(clean),template=translations.toFrench[key];
+  if(template){
+   var nums=numericValues(clean),templateKey=statKey(template);
+   var formList=(translations.forms&&translations.forms[templateKey])||(translations.shownForms&&translations.shownForms[templateKey])||[];
+   var form=formList.find(function(entry){return entry[0]===key;});
+   var order=(form&&form[1])||(translations.order&&translations.order[templateKey]);
+   var i=0;
+   var rendered=template.replace(/#|\\d+(?:\\.\\d+)?/g,function(own){
+    var at=i++;
+    return own==='#'?(nums[order?order.indexOf(at):at]||'#'):own;
+   });
+   return {text:rendered,translated:true};
+  }
+ }
+ var fallback=fallbackKorean(clean);
+ return {text:fallback,translated:fallback!==clean};
+}
 function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function number(value){var n=Number(value);return Number.isFinite(n)?n:null;}
 function fmt(value){var n=number(value);return n===null?'가격 정보 없음':n.toLocaleString('ko-KR',{maximumFractionDigits:2});}
@@ -183,7 +299,8 @@ function renderSuggestions(query){
  visibleSuggestions=uniqueNames(candidates().filter(function(item){return searchable(item).includes(q);})).slice(0,9);
  if(!visibleSuggestions.length){suggestionBox.classList.remove('open');return;}
  suggestionBox.innerHTML=visibleSuggestions.map(function(item,index){
-  return '<button type="button" class="suggestion" role="option" aria-selected="false" data-suggestion="'+index+'"><span>'+esc(item.name)+'</span><small>'+esc(aliasesFor(item)[0]||item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
+  var local=localItemName(item),english=local!==item.name?'<small class="suggestion-en">'+esc(item.name)+'</small>':'';
+  return '<button type="button" class="suggestion" role="option" aria-selected="false" data-suggestion="'+index+'"><span>'+esc(local)+english+'</span><small>'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
  }).join('');
  suggestionBox.classList.add('open');
 }
@@ -202,7 +319,7 @@ function modsHtml(item){
    return mod.text||mod.name||'';
   }).filter(Boolean);
   if(!lines.length)return '';
-  return '<div class="mod-group"><div class="mod-title">'+esc(group[0])+'</div>'+lines.map(function(line){return '<div class="mod-line">'+esc(line)+'</div>';}).join('')+'</div>';
+  return '<div class="mod-group"><div class="mod-title">'+esc(group[0])+'</div>'+lines.map(function(line){var translated=translateModifier(line);return '<div class="mod-line">'+esc(translated.text)+(translated.translated?'':'<small class="untranslated">원문</small>')+'</div>';}).join('')+'</div>';
  }).join('');
  if(item.flavourText)html+='<div class="mod-group"><div class="mod-title">설명</div><div class="mod-line">'+esc(item.flavourText)+'</div></div>';
  return html||'<div class="mod-line">제공된 시세 데이터에 상세 옵션이 포함되어 있지 않습니다.</div>';
@@ -214,8 +331,10 @@ function renderCard(item,index){
  var listCount=number(item.listingCount);
  return '<article class="result">'+
   '<div class="result-top">'+icon+'<div class="item-info">'+
-  '<div class="item-name">'+esc(item.name)+'</div>'+
-  '<div class="item-base">'+(aliasesFor(item).length?'<span style="color:#b5ef72">'+esc(aliasesFor(item)[0])+'</span> · ':'')+esc(item.baseType||'')+'</div>'+
+  '<div class="item-name">'+esc(localItemName(item))+'</div>'+
+  (localItemName(item)!==item.name?'<div class="item-name-en">'+esc(item.name)+'</div>':'')+
+  '<div class="item-base">'+esc(localBaseName(item))+'</div>'+
+  (localBaseName(item)!==item.baseType?'<div class="item-base-en">'+esc(item.baseType||'')+'</div>':'')+
   '<div class="category-tag">'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+(item.variant?' · '+esc(item.variant):'')+'</div>'+
   '</div></div>'+
   '<div class="price-row"><div class="price">'+esc(priceText)+'</div><div class="price-label">PoE.Ninja 추정가</div></div>'+
@@ -255,20 +374,25 @@ function renderPopular(){
  var sorted=items.slice().sort(function(a,b){return (number(b.listingCount)||0)-(number(a.listingCount)||0);});
  var popular=uniqueNames(sorted).slice(0,8);
  document.getElementById('popular').innerHTML=popular.map(function(item){
-  return '<button class="popular" type="button" data-popular="'+esc(item.name)+'"><strong>'+esc(item.name)+'</strong><small>'+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
+  var local=localItemName(item);
+  return '<button class="popular" type="button" data-popular="'+esc(item.name)+'"><strong>'+esc(local)+'</strong><small>'+(local!==item.name?esc(item.name)+' · ':'')+esc(item.categoryLabel||categoryNames[item.categoryKey]||'고유 장비')+'</small></button>';
  }).join('')||'<div class="empty"><strong>인기 아이템이 없습니다.</strong>데이터가 갱신되면 여기에 표시됩니다.</div>';
 }
 function start(){
- fetch('./data/market.json',{cache:'no-store'})
-  .then(function(response){if(!response.ok)throw new Error('시세 자료를 아직 게시하지 않았습니다.');return response.json();})
-  .then(function(json){
+ Promise.all([
+  fetch('./data/market.json',{cache:'no-store'}).then(function(response){if(!response.ok)throw new Error('시세 자료를 아직 게시하지 않았습니다.');return response.json();}),
+  fetch('./data/ko-display.json',{cache:'no-store'}).then(function(response){if(!response.ok)throw new Error('한국어 옵션 사전을 불러오지 못했습니다.');return response.json();}).catch(function(){return null;})
+ ])
+  .then(function(payload){
+   var json=payload[0];translations=payload[1];
    if(!json||!Array.isArray(json.items)||!json.items.length)throw new Error('아이템 데이터가 비어 있습니다.');
+   buildTranslationIndexes();
    data=json;items=json.items;
    document.getElementById('state-dot').classList.add('ok');
-   document.getElementById('state-text').textContent='데이터 연결됨';
+   document.getElementById('state-text').textContent=translations?'한글 데이터 연결됨':'데이터 연결됨';
    document.getElementById('league').textContent='시세 리그: '+(json.league&&json.league.name||'확인 불가');
    var updated=json.updatedAt?new Date(json.updatedAt):null;
-   document.getElementById('data-info').textContent=items.length.toLocaleString('ko-KR')+'개 아이템 · '+(updated&&!isNaN(updated)?updated.toLocaleString('ko-KR')+' 갱신':'갱신 시각 확인 불가');
+   document.getElementById('data-info').textContent=items.length.toLocaleString('ko-KR')+'개 아이템 · '+(updated&&!isNaN(updated)?updated.toLocaleString('ko-KR')+' 갱신':'갱신 시각 확인 불가')+(translations?' · 한국어 옵션 사전 연결':' · 옵션 원문 표시');
    renderPopular();
    showResults('');
    if(json.errors&&json.errors.length)tell('일부 분류 데이터만 수집됐습니다: '+json.errors.map(function(e){return e.label;}).join(', '),true);
