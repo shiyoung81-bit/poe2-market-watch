@@ -779,9 +779,9 @@ function renderCard(item,index){
  var price=number(item.primaryValue);
  var priceText=price===null?'가격 정보 없음':fmt(price);
  var listCount=number(item.listingCount);
- var itemLevel=number(item.itemLevel!=null?item.itemLevel:item.ilvl);
+ var minimumDropLevel=number(item.minimumDropLevel);
  var requiredLevel=number(item.levelRequired);
- var itemLevelText=itemLevel===null?'매물별 확인 필요':'Lv. '+itemLevel.toLocaleString('ko-KR');
+ var minimumDropLevelText=minimumDropLevel===null?'자료 확인 필요':'Lv. '+minimumDropLevel.toLocaleString('ko-KR')+'+';
  return '<article class="result">'+
   '<div class="result-top">'+icon+'<div class="item-info">'+
   '<div class="item-name">'+esc(localItemName(item))+'</div>'+
@@ -792,8 +792,8 @@ function renderCard(item,index){
   '</div></div>'+
   '<div class="price-row"><div class="price">'+esc(priceText)+'</div><span class="currency-unit">'+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'화폐 단위 확인 불가')+'</span></div>'+
   '<div class="price-label">PoE.Ninja 추정가 · '+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'기준 화폐 미확인')+' 기준</div>'+
-  '<div class="item-level-row"><span class="item-level-chip"><b>아이템 레벨</b><strong>'+esc(itemLevelText)+'</strong></span>'+(requiredLevel===null?'':'<span class="required-level">착용 요구 레벨 '+requiredLevel.toLocaleString('ko-KR')+'</span>')+'</div>'+
-  (itemLevel===null?'<small class="item-level-help">아이템 레벨은 개별 거래 매물마다 다르며, 현재 시세 집계 자료에는 값이 포함되지 않습니다.</small>':'')+
+  '<div class="item-level-row"><span class="item-level-chip"><b>최소 드롭 레벨</b><strong>'+esc(minimumDropLevelText)+'</strong></span>'+(requiredLevel===null?'':'<span class="required-level">착용 요구 레벨 '+requiredLevel.toLocaleString('ko-KR')+'</span>')+'</div>'+
+  '<small class="item-level-help">연결된 기본 아이템의 드롭 레벨 기준입니다. 고유 아이템별·보스 전용 획득 제한은 별도로 적용될 수 있습니다.</small>'+
   '<div class="item-meta">현재 등록 매물 '+(listCount===null?'정보 없음':listCount.toLocaleString('ko-KR')+'개')+(item.corrupted?' · 타락':'')+'</div>'+
   '<button class="detail-toggle" type="button" data-detail="'+index+'" aria-expanded="false">옵션 상세 보기＋</button>'+
   '<div class="mods" id="mods-'+index+'">'+modsHtml(item)+'</div>'+
