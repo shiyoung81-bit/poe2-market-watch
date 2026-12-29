@@ -22,7 +22,7 @@ CATEGORIES = [
 ]
 FIELDS = (
     "id", "itemId", "detailsId", "name", "baseType", "variant", "category",
-    "primaryValue", "listingCount", "corrupted", "levelRequired", "limitedTo",
+    "primaryValue", "listingCount", "corrupted", "levelRequired", "itemLevel", "ilvl", "limitedTo",
     "radius", "implicitModifiers", "explicitModifiers", "grantedSkillModifiers",
     "propertyModifiers", "requirementModifiers", "utilityModifiers",
     "flavourText", "icon", "sparkLine",
