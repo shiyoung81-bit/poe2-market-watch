@@ -424,6 +424,13 @@ footer a{color:#477c36}
 .video-research-card{margin-top:14px}.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.video-card{display:block;min-width:0;padding:7px;border:1px solid #dce6d8;border-radius:10px;background:#fff;text-decoration:none}.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#222}.video-card b{display:block;margin-top:7px;color:#3e6237;font-size:10px;line-height:1.45}.video-card small{display:block;margin-top:4px;color:#859181;font-size:8px;line-height:1.45}.build-research-summary{margin-top:12px;padding:12px;border-radius:10px;background:#f1f7ed;border:1px solid #dbe7d5}.build-research-summary b{color:#46733a;font-size:10px}.build-research-summary p{margin:5px 0 0;color:#6d7a68;font-size:10px;line-height:1.65}
 @container (max-width:760px){.build-performance-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.performance-copy{grid-column:1/-1}.performance-stat{border-left:0;border-top:1px solid #dbe6d6;padding-top:8px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gear-image-grid{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:540px){.passive-image-card .passive-image-stack{grid-template-columns:minmax(0,1fr)}.passive-main-image img,.ascendancy-image img{height:210px}.passive-level-steps,.ascendancy-steps,.extras-grid,.video-grid{grid-template-columns:minmax(0,1fr)}.socket-row{grid-template-columns:105px minmax(0,1fr)}.gear-priority-note{flex-direction:column;gap:4px}}
+
+.item-level-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.item-level-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #d7e4d1;border-radius:7px;background:#f1f7ed;color:#527347;font-size:10px;line-height:1.25}
+.item-level-chip b{font-weight:800;color:#496d3d}
+.item-level-chip strong{font-weight:800;color:#365b2e}
+.required-level{font-size:10px;color:#778575}
+.item-level-help{display:block;margin-top:3px;color:#8a9688;font-size:9px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -772,6 +779,9 @@ function renderCard(item,index){
  var price=number(item.primaryValue);
  var priceText=price===null?'가격 정보 없음':fmt(price);
  var listCount=number(item.listingCount);
+ var itemLevel=number(item.itemLevel!=null?item.itemLevel:item.ilvl);
+ var requiredLevel=number(item.levelRequired);
+ var itemLevelText=itemLevel===null?'매물별 확인 필요':'Lv. '+itemLevel.toLocaleString('ko-KR');
  return '<article class="result">'+
   '<div class="result-top">'+icon+'<div class="item-info">'+
   '<div class="item-name">'+esc(localItemName(item))+'</div>'+
@@ -782,6 +792,8 @@ function renderCard(item,index){
   '</div></div>'+
   '<div class="price-row"><div class="price">'+esc(priceText)+'</div><span class="currency-unit">'+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'화폐 단위 확인 불가')+'</span></div>'+
   '<div class="price-label">PoE.Ninja 추정가 · '+esc((data&&data.currencyUnit&&data.currencyUnit.name)||'기준 화폐 미확인')+' 기준</div>'+
+  '<div class="item-level-row"><span class="item-level-chip"><b>아이템 레벨</b><strong>'+esc(itemLevelText)+'</strong></span>'+(requiredLevel===null?'':'<span class="required-level">착용 요구 레벨 '+requiredLevel.toLocaleString('ko-KR')+'</span>')+'</div>'+
+  (itemLevel===null?'<small class="item-level-help">아이템 레벨은 개별 거래 매물마다 다르며, 현재 시세 집계 자료에는 값이 포함되지 않습니다.</small>':'')+
   '<div class="item-meta">현재 등록 매물 '+(listCount===null?'정보 없음':listCount.toLocaleString('ko-KR')+'개')+(item.corrupted?' · 타락':'')+'</div>'+
   '<button class="detail-toggle" type="button" data-detail="'+index+'" aria-expanded="false">옵션 상세 보기＋</button>'+
   '<div class="mods" id="mods-'+index+'">'+modsHtml(item)+'</div>'+
