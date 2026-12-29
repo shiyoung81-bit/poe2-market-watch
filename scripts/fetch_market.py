@@ -22,7 +22,7 @@ CATEGORIES = [
 ]
 FIELDS = (
     "id", "itemId", "detailsId", "name", "baseType", "variant", "category",
-    "primaryValue", "listingCount", "corrupted", "levelRequired", "itemLevel", "ilvl", "limitedTo",
+    "primaryValue", "listingCount", "corrupted", "levelRequired", "limitedTo",
     "radius", "implicitModifiers", "explicitModifiers", "grantedSkillModifiers",
     "propertyModifiers", "requirementModifiers", "utilityModifiers",
     "flavourText", "icon", "sparkLine",
@@ -37,6 +37,36 @@ def fetch_json(url):
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         return json.loads(response.read().decode("utf-8"))
+
+def fetch_base_drop_levels():
+    """Return the minimum drop level for each base item from ExileData."""
+    url = "https://data.exiledata.dev/poe2/latest/normalized/base_items.json"
+    payload = fetch_json(url)
+    if isinstance(payload, list):
+        records = payload
+    elif isinstance(payload, dict):
+        records = payload.get("records") or payload.get("items") or list(payload.values())
+    else:
+        raise RuntimeError("Unexpected base item data format")
+
+    levels = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        name = str(record.get("name") or "").strip()
+        ext = record.get("ext") or {}
+        drop_level = ext.get("drop_level") if isinstance(ext, dict) else None
+        if drop_level is None:
+            drop_level = record.get("drop_level")
+        try:
+            level = int(drop_level)
+        except (TypeError, ValueError):
+            continue
+        if name:
+            levels[name.casefold()] = level
+    if not levels:
+        raise RuntimeError("No base item drop levels were found in ExileData")
+    return levels
 
 def main():
     leagues = fetch_json(BASE + "/leagues")
@@ -76,6 +106,13 @@ def main():
     all_items = []
     category_results = []
     errors = []
+    try:
+        base_drop_levels = fetch_base_drop_levels()
+        print(f"Loaded {len(base_drop_levels)} base item drop levels from ExileData")
+    except Exception as exc:
+        base_drop_levels = {}
+        errors.append({"key": "base_drop_levels", "label": "기본 아이템 드롭 레벨", "error": str(exc)})
+        print(f"WARNING: base item drop levels unavailable: {exc}", file=sys.stderr)
     for category, label in CATEGORIES:
         query = urlencode({"league": league_id, "type": category})
         url = BASE + "/stash/current/item/overview?" + query
@@ -87,6 +124,11 @@ def main():
                 if not line.get("name"):
                     continue
                 item = {key: line[key] for key in FIELDS if key in line}
+                base_name = str(item.get("baseType") or "").strip().casefold()
+                minimum_drop_level = base_drop_levels.get(base_name)
+                if minimum_drop_level is not None:
+                    item["minimumDropLevel"] = minimum_drop_level
+                    item["minimumDropLevelBasis"] = "base_item"
                 item["categoryKey"] = category
                 item["categoryLabel"] = label
                 all_items.append(item)
